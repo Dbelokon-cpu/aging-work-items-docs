@@ -1,4 +1,4 @@
-<title>Time in Status Security Policy</title>
+<title>Security policy · Sumgrid: pivot tables for Jira</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -6,7 +6,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-HLG2699H0J');
 </script>
-<meta name="description" content="How the Time in Status gadget is built on Atlassian Forge, what it can access, and how to report a security issue.">
+<meta name="description" content="How Sumgrid, pivot tables for Jira, is built on Atlassian Forge, what it can access, and how to report a security issue.">
 <link rel="canonical" href="https://aging.vudia.site/security">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
@@ -18,7 +18,7 @@ gtag('config', 'G-HLG2699H0J');
   :root{
     --bg:#F6F8FC; --surface:#FFFFFF; --surface-sunk:#EEF2F9;
     --ink:#182338; --muted:#5C6B87; --faint:#93A1BC; --line:#DEE5F0;
-    --accent:#1868DB; --accent-ink:#0E4DA6; --accent-wash:#E9F0FD;
+    --accent:#6D4AFF; --accent-ink:#5235D6; --accent-wash:#EFEBFF;
     --warn-bg:#FFF6E6; --warn-line:#F0C766; --warn-ink:#7A5300;
     --ok:#1F9D6C; --amber:#B36B00; --danger:#C9372C;
     --shadow:0 1px 2px rgba(24,35,56,.04), 0 8px 24px -12px rgba(24,35,56,.12);
@@ -27,7 +27,7 @@ gtag('config', 'G-HLG2699H0J');
     :root:not([data-theme="light"]){
       --bg:#0A0E17; --surface:#12192A; --surface-sunk:#0E1422;
       --ink:#E7ECF6; --muted:#93A1BC; --faint:#5C6B87; --line:#232D42;
-      --accent:#6FA3FF; --accent-ink:#9BC0FF; --accent-wash:#152238;
+      --accent:#9B85FF; --accent-ink:#B9A9FF; --accent-wash:#211A3D;
       --warn-bg:#241C0A; --warn-line:#5C4A15; --warn-ink:#F0C766;
       --ok:#4FCE99; --amber:#E3A53B; --danger:#F0776C;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
@@ -36,7 +36,7 @@ gtag('config', 'G-HLG2699H0J');
   :root[data-theme="dark"]{
     --bg:#0A0E17; --surface:#12192A; --surface-sunk:#0E1422;
     --ink:#E7ECF6; --muted:#93A1BC; --faint:#5C6B87; --line:#232D42;
-    --accent:#6FA3FF; --accent-ink:#9BC0FF; --accent-wash:#152238;
+    --accent:#9B85FF; --accent-ink:#B9A9FF; --accent-wash:#211A3D;
     --warn-bg:#241C0A; --warn-line:#5C4A15; --warn-ink:#F0C766;
     --ok:#4FCE99; --amber:#E3A53B; --danger:#F0776C;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
@@ -106,10 +106,10 @@ gtag('config', 'G-HLG2699H0J');
   <aside>
     <a class="brand" href="/">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 144 144"><rect width="144" height="144" rx="32" fill="#1868DB"/><rect x="62" y="16" width="20" height="10" rx="4" fill="#FFFFFF"/><rect x="68" y="24" width="8" height="12" fill="#FFFFFF"/><rect x="103" y="36" width="10" height="16" rx="4" fill="#FFFFFF" transform="rotate(45 108 44)"/><circle cx="72" cy="82" r="44" fill="#FFFFFF"/><circle cx="72" cy="82" r="35" fill="#0B3D91"/><path d="M72 82 L72 52 A30 30 0 0 1 97.98 97 Z" fill="#57D9A3"/><path d="M72 82 L97.98 97 A30 30 0 0 1 57 107.98 Z" fill="#FFC400"/><path d="M72 82 L57 107.98 A30 30 0 0 1 42.46 76.79 Z" fill="#FF5630"/><circle cx="72" cy="82" r="6" fill="#FFFFFF"/></svg>
+        <svg viewBox="0 0 144 144" > <rect width="144" height="144" rx="32" fill="#6D4AFF"/> <rect x="26" y="30" width="92" height="84" rx="12" fill="#FFFFFF"/> <path d="M26 42a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v16H26Z" fill="#E4DCFF"/> <path d="M88 86h30v16a12 12 0 0 1-12 12H88Z" fill="#F5B83D"/> <g stroke="#6D4AFF" stroke-width="4" stroke-opacity=".35"> <path d="M56 30v84M88 30v84M26 58h92M26 86h92"/> </g> </svg>
       </div>
       <div>
-        <div class="brand-name">TIME IN STATUS</div>
+        <div class="brand-name">SUMGRID</div>
         <div class="brand-sub">by Vudia</div>
       </div>
     </a>
@@ -130,7 +130,7 @@ gtag('config', 'G-HLG2699H0J');
     <div class="meta-card">
       <div class="meta-row">
         <span class="meta-label">App</span>
-        <span class="meta-value">Time in Status</span>
+        <span class="meta-value">Sumgrid</span>
       </div>
       <div class="meta-row">
         <span class="meta-label">Vendor</span>
@@ -148,20 +148,20 @@ gtag('config', 'G-HLG2699H0J');
   </aside>
 
   <main>
-    <h1>Security Policy — Time in Status</h1>
+    <h1>Security Policy — Sumgrid</h1>
     <p class="subtitle">How this app is built, what it can access, and how we handle a security report — for the technical reviewer, not just the end user.</p>
 
     <section id="architecture">
       <h2>Architecture and hosting</h2>
-      <p>Time in Status is built entirely on Atlassian Forge. It has no servers, databases, or infrastructure of its own: it stores no data outside Atlassian, and its manifest declares no permission to make an outbound network call to anything other than Atlassian's own APIs.</p>
+      <p>Sumgrid is built entirely on Atlassian Forge. It has no servers, databases, or infrastructure of its own: it stores no data outside Atlassian, and its manifest declares no permission to make an outbound network call to anything other than Atlassian's own APIs.</p>
       <p>TLS, HSTS, DDoS protection, encryption at rest, physical security, and patching of the underlying platform are Atlassian's responsibility, not ours — and are covered by Atlassian's own SOC 2 Type II and ISO 27001 certifications.</p>
     </section>
 
     <section id="data">
       <h2>Data we handle</h2>
-      <p>The app reads issue summary, status, priority, issue type, assignee display name, and a handful of date fields, live, using the viewer's own Jira permissions — and shows it straight back to them. The issue panel also reads the change history of the one issue being viewed, to compute time per status. None of it is copied anywhere else, and CSV exports are generated in the viewer's browser.</p>
-      <p>The only thing written to Forge's key-value storage is one row a day, per gadget: a date and three counts. No issue key, no summary, no name, and no Atlassian account ID is ever stored — encrypted at rest by Atlassian along with everything else on the platform.</p>
-      <p>The app holds no permission to create, edit, transition, or comment on an issue — it cannot write to Jira at all. Full detail, including exactly what is and isn't kept, is in the <a href="/privacy">privacy policy</a>.</p>
+      <p>Work items are read in the viewer's browser through Forge's Jira bridge, as the viewer and with their own Jira permissions, and shown straight back to them. They are not stored, and Excel and CSV exports are generated in the viewer's browser.</p>
+      <p>The app's key-value storage holds saved reports (name, sharing, source including any JQL text, layout, the owner's Atlassian account ID and timestamps) and each person's list of favourite reports, keyed by account ID. It is encrypted at rest by Atlassian along with everything else on the platform.</p>
+      <p>Only a report's owner can change or delete it, which the app's functions check on the server side; reports shared with everyone are read-only for others. A shared report holds settings, never data, so it cannot reveal a work item to someone who could not see it in Jira. The app holds no permission to write to Jira. Full detail is in the <a href="/privacy">privacy policy</a>.</p>
     </section>
 
     <section id="auth">
@@ -169,18 +169,18 @@ gtag('config', 'G-HLG2699H0J');
       <p>There is no independent login system. Every request runs as the signed-in Jira user, authenticated by Forge through their existing Jira session — we never collect, transmit, or store Atlassian usernames, passwords, or API tokens.</p>
       <p>Access is bounded by the scopes declared in the app's manifest, all of them read access:</p>
       <div class="scope-list">
-        <div class="scope-item"><code>read:jira-work</code><span>issues, projects, and related work</span></div>
-        <div class="scope-item"><code>read:board-scope:jira-software</code><span>a board's own issues, for board scoping</span></div>
-        <div class="scope-item"><code>read:issue-details:jira</code><span>issue fields used by the gadget</span></div>
+        <div class="scope-item"><code>read:jira-work</code><span>work items, fields, filters and spaces</span></div>
+        <div class="scope-item"><code>read:board-scope:jira-software</code><span>a board's work items, for board sources</span></div>
+        <div class="scope-item"><code>read:issue-details:jira</code><span>work item fields used by a report</span></div>
         <div class="scope-item"><code>read:project:jira</code><span>project metadata</span></div>
-        <div class="scope-item"><code>storage:app</code><span>the app's own Forge key-value store</span></div>
+        <div class="scope-item"><code>storage:app</code><span>the app's own Forge storage, for saved reports</span></div>
       </div>
       <p>No write scope is declared anywhere in the manifest.</p>
     </section>
 
     <section id="practices">
       <h2>Internal security practices</h2>
-      <p>Time in Status is developed by a small team at Vudia.</p>
+      <p>Sumgrid is developed by a small team at Vudia.</p>
       <ul>
         <li>Multi-factor authentication is enforced on the Atlassian Developer Console account and on the GitHub account (<code class="field">Dbelokon-cpu</code>) that hosts both this documentation site and the app's source.</li>
         <li>Source code is kept in a private GitHub repository — not publicly browsable — with the same MFA-protected account controlling access.</li>
@@ -210,7 +210,7 @@ gtag('config', 'G-HLG2699H0J');
         <table class="contact">
           <tr><th>Purpose</th><th>Contact</th><th>Response</th></tr>
           <tr><td class="field">Security report</td><td><a href="mailto:security@vudia.site">security@vudia.site</a></td><td>Prioritised</td></tr>
-          <tr><td class="field">General support</td><td><a href="mailto:info@vudia.site">info@vudia.site</a></td><td>Two business days</td></tr>
+          <tr><td class="field">General support</td><td><a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a></td><td>Two business days</td></tr>
           <tr><td class="field">Privacy questions</td><td colspan="2">See the <a href="/privacy">privacy policy</a></td></tr>
         </table>
       </div>

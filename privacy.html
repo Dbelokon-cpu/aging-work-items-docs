@@ -1,4 +1,4 @@
-<title>Time in Status Privacy Policy</title>
+<title>Privacy policy · Sumgrid: pivot tables for Jira</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -6,7 +6,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-HLG2699H0J');
 </script>
-<meta name="description" content="What the Time in Status gadget reads from Jira, what it stores and what it never touches.">
+<meta name="description" content="What Sumgrid, pivot tables for Jira, reads from Jira, what it stores and what it never touches.">
 <link rel="canonical" href="https://aging.vudia.site/privacy">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
@@ -221,10 +221,10 @@ gtag('config', 'G-HLG2699H0J');
   <aside>
     <a class="brand" href="/" style="text-decoration:none">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 144 144"><rect width="144" height="144" rx="32" fill="#1868DB"/><rect x="62" y="16" width="20" height="10" rx="4" fill="#FFFFFF"/><rect x="68" y="24" width="8" height="12" fill="#FFFFFF"/><rect x="103" y="36" width="10" height="16" rx="4" fill="#FFFFFF" transform="rotate(45 108 44)"/><circle cx="72" cy="82" r="44" fill="#FFFFFF"/><circle cx="72" cy="82" r="35" fill="#0B3D91"/><path d="M72 82 L72 52 A30 30 0 0 1 97.98 97 Z" fill="#57D9A3"/><path d="M72 82 L97.98 97 A30 30 0 0 1 57 107.98 Z" fill="#FFC400"/><path d="M72 82 L57 107.98 A30 30 0 0 1 42.46 76.79 Z" fill="#FF5630"/><circle cx="72" cy="82" r="6" fill="#FFFFFF"/></svg>
+        <svg viewBox="0 0 144 144" > <rect width="144" height="144" rx="32" fill="#6D4AFF"/> <rect x="26" y="30" width="92" height="84" rx="12" fill="#FFFFFF"/> <path d="M26 42a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v16H26Z" fill="#E4DCFF"/> <path d="M88 86h30v16a12 12 0 0 1-12 12H88Z" fill="#F5B83D"/> <g stroke="#6D4AFF" stroke-width="4" stroke-opacity=".35"> <path d="M56 30v84M88 30v84M26 58h92M26 86h92"/> </g> </svg>
       </div>
       <div>
-        <div class="brand-name">TIME IN STATUS</div>
+        <div class="brand-name">SUMGRID</div>
         <div class="brand-sub">by Vudia</div>
       </div>
     </a>
@@ -246,7 +246,7 @@ gtag('config', 'G-HLG2699H0J');
     <div class="meta-card">
       <div class="meta-row">
         <span class="meta-label">App</span>
-        <span class="meta-value">Time in Status</span>
+        <span class="meta-value">Sumgrid</span>
       </div>
       <div class="meta-row">
         <span class="meta-label">Vendor</span>
@@ -265,86 +265,83 @@ gtag('config', 'G-HLG2699H0J');
 
   <main>
 
-    <h1>Privacy Policy — Time in Status</h1>
-    <p class="subtitle">A Jira dashboard gadget by Vudia. This page explains exactly what the app reads from Jira, what it stores, and what it never touches.</p>
+    <h1>Privacy Policy — Sumgrid</h1>
+    <p class="subtitle">Pivot tables for Jira, by Vudia. This page explains exactly what the app reads from Jira, what it stores, and what it never touches.</p>
 
     <section id="summary">
       <h2>Summary</h2>
-      <p>Time in Status is a Jira dashboard gadget plus a panel on the issue view. It is built on Atlassian Forge and runs entirely on Atlassian's infrastructure — it has no servers of its own and makes no outbound network call to anything outside Atlassian. The app only <em>reads</em> from Jira; it never writes anything back. The one thing it stores is a small, anonymous daily count, used to draw its own trend chart.</p>
+      <p>Sumgrid builds pivot tables from Jira work items. It only <em>reads</em> from Jira and never writes anything back. The work items are read in your browser, with your own Jira permissions, each time a report opens, and are not stored. What the app stores is the reports people save: their names, settings and owners, and each person's favourite reports.</p>
     </section>
 
     <section id="reads">
       <h2>What it reads from Jira</h2>
-      <p>Each time the gadget loads, it reads — live, using your own Jira permissions — whichever of the following its configuration calls for:</p>
+      <p>When a report or a dashboard gadget opens, the app reads, live and as the person looking at it:</p>
       <ul>
-        <li>Issue summary, status, priority, issue type, and the assignee's display name</li>
-        <li>Created date, last-updated date, and the date an issue last changed status category</li>
-        <li>The list of boards on the site, and which issues belong to a board</li>
-        <li>For teams using percentile-based thresholds: the created and resolved dates of recently finished issues, used only to compute a statistic</li>
+        <li>the work items of the report's source (a space, a saved filter, a board or a JQL query), with only the fields the report uses: for example summary, status, assignee, sprint, story points or time tracking, and the fields chosen for the work item list;</li>
+        <li>the list of fields on the site, and the spaces, saved filters and boards offered when choosing a source.</li>
       </ul>
-      <p>When you open the <strong>Time in Status</strong> panel on an issue, it reads that one issue's change history — the same entries as its History tab — to work out how long it spent in each status. Only the status changes are used; nothing from the history is stored.</p>
-      <p>All of it is shown back to you in the gadget, the same way as if you'd run the equivalent search yourself. None of it is copied anywhere else.</p>
+      <p>Everything read is shown back to the same person, in the same way as if they had run the search in Jira themselves. Nobody sees a work item they could not already see in Jira.</p>
     </section>
 
     <section id="writes">
       <h2>What it writes to Jira</h2>
-      <p>Nothing. The app is read-only — it holds no permission to create, edit, transition, or comment on an issue.</p>
+      <p>Nothing. The app holds no permission to create, edit, transition or comment on a work item.</p>
     </section>
 
     <section id="stores">
       <h2>What it stores</h2>
-      <p>Once a day, the first time the gadget loads, it saves one row per gadget-and-settings combination: the date, how many items matched, how many were past the threshold, and the age in days of the oldest one.</p>
-      <div class="example">{ <span class="k">date</span>: <span class="s">"2026-09-13"</span>, <span class="k">total</span>: 18, <span class="k">breached</span>: 6, <span class="k">oldest</span>: 23 }</div>
-      <div class="example-caption">the entire content of one stored row — no issue key, no name, no account ID</div>
-      <p>That row is what powers the Trend tab and the "vs. last week" figures — and it carries none of the detail behind them.</p>
+      <p>A <strong>saved report</strong> holds its name, whether it is private or shared with everyone on the site, its source, its layout, the columns of its work item list, the Atlassian account ID of the person who made it, and when it was created and last changed:</p>
+      <div class="example">{ <span class="k">name</span>: <span class="s">"Story points by sprint"</span>, <span class="k">sharing</span>: <span class="s">"site"</span>, <span class="k">ownerId</span>: <span class="s">"5b10…"</span>,<br>&nbsp;&nbsp;<span class="k">config</span>: { <span class="k">source</span>: { <span class="k">type</span>: <span class="s">"project"</span>, <span class="k">projectName</span>: <span class="s">"Mobile App (APP)"</span> }, <span class="k">rows</span>: […], <span class="k">values</span>: […] } }</div>
+      <div class="example-caption">the source can include JQL text and the name of a space, filter or board</div>
+      <p>The account ID is what lets only the owner change or delete a report. For each person who stars a report, the app also stores their account ID with the list of their <strong>favourite</strong> reports.</p>
+      <p>It does not store the work items themselves:</p>
       <div class="not-list">
-        <span class="not-pill">issue keys</span>
+        <span class="not-pill">work item keys</span>
         <span class="not-pill">summaries</span>
-        <span class="not-pill">names</span>
-        <span class="not-pill">Atlassian account IDs</span>
+        <span class="not-pill">field values</span>
+        <span class="not-pill">totals</span>
         <span class="not-pill">passwords</span>
         <span class="not-pill">payment details</span>
       </div>
-      <p>The issue panel stores nothing at all. A CSV export is built in your browser and saved to your own computer; it never passes through the app's storage or any server.</p>
-      <p>The gadget's own settings — which project, which board, which threshold, and so on — are stored by Jira itself as part of your dashboard, not by this app.</p>
+      <p>Excel and CSV exports are made in your browser and saved to your own computer; they never pass through the app's storage or any server. A dashboard gadget's settings (which report, how many rows) are stored by Jira as part of the dashboard.</p>
     </section>
 
     <section id="retention">
       <h2>Retention &amp; deletion</h2>
-      <p>The Trend tab only ever displays the most recent 90 days. Older daily rows are not currently deleted automatically — they simply stop being shown. Because each row is a handful of numbers with nothing identifying in it, we don't consider this a privacy exposure, but we'd rather say so plainly than claim an automatic deletion that doesn't exist yet. Removing the gadget from a dashboard, or uninstalling the app, stops any further rows being written.</p>
+      <p>A report is kept until its owner deletes it, which removes it at once. Favourites are kept until the person removes the star. When the app is uninstalled, its storage is removed by Atlassian under the Forge platform's own data-retention rules.</p>
     </section>
 
     <section id="location">
       <h2>Where data is stored</h2>
-      <p>Inside Atlassian's own Forge storage platform, in the same data residency as the rest of your Jira site. Nothing leaves Atlassian's infrastructure — the app declares no permission to call any external service.</p>
+      <p>In the app's own storage on Atlassian's Forge platform, in the same data residency as the rest of your Jira site. The app declares no permission to call any service outside Atlassian.</p>
     </section>
 
     <section id="logs">
       <h2>Logs</h2>
-      <p>The app writes a diagnostic log line only when something fails unexpectedly — for example, if a background save couldn't complete. These logs never contain issue content, names, or account IDs.</p>
+      <p>The app writes no log lines of its own. Atlassian's platform may record that a function ran and whether it failed, as it does for every Forge app.</p>
     </section>
 
     <section id="tracking">
       <h2>Analytics &amp; tracking</h2>
-      <p>None. The app contains no analytics, no tracking pixels, no advertising, and no third-party scripts of any kind.</p>
+      <p>None. The app contains no analytics, no tracking pixels, no advertising and no third-party scripts.</p>
     </section>
 
     <section id="rights">
       <h2>Your rights</h2>
-      <p>Because the app doesn't store anything that identifies you, there is nothing personal to export or delete on your behalf beyond what uninstalling the app already stops. If you believe that's wrong, or have any other question, contact us using the details below.</p>
+      <p>You can delete your own reports and favourites in the app at any time. To have reports linked to your account ID removed by us, or for any other question about your data, contact us using the details below.</p>
     </section>
 
     <section id="changes">
       <h2>Changes to this policy</h2>
-      <p>If what the app reads, writes, or stores changes, this page changes with it.</p>
+      <p>If what the app reads, writes or stores changes, this page changes with it. Last updated 17 December 2026.</p>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <p><a href="mailto:info@vudia.site">info@vudia.site</a></p>
+      <p>Open a request on the <a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a>, or write to <a href="mailto:info@vudia.site">info@vudia.site</a>.</p>
     </section>
 
-    <div class="colophon">This policy applies to the Time in Status app only. Vudia publishes a separate privacy policy for each of its apps.</div>
+    <div class="colophon">This policy applies to the Sumgrid app only. Vudia publishes a separate privacy policy for each of its apps.</div>
   </main>
 </div>
 

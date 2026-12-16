@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-label="Time in Status">
-  <!-- A stopwatch: time in status. The elapsed sweep is split into the same
-       health zones the gadget uses (fine, late, overdue). -->
-  <rect width="144" height="144" rx="32" fill="#1868DB"/>
-  <rect x="62" y="16" width="20" height="10" rx="4" fill="#FFFFFF"/>
-  <rect x="68" y="24" width="8" height="12" fill="#FFFFFF"/>
-  <rect x="103" y="36" width="10" height="16" rx="4" fill="#FFFFFF" transform="rotate(45 108 44)"/>
-  <circle cx="72" cy="82" r="44" fill="#FFFFFF"/>
-  <circle cx="72" cy="82" r="35" fill="#0B3D91"/>
-  <path d="M72 82 L72 52 A30 30 0 0 1 97.98 97 Z" fill="#57D9A3"/>
-  <path d="M72 82 L97.98 97 A30 30 0 0 1 57 107.98 Z" fill="#FFC400"/>
-  <path d="M72 82 L57 107.98 A30 30 0 0 1 42.46 76.79 Z" fill="#FF5630"/>
-  <circle cx="72" cy="82" r="6" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-label="Sumgrid">
+  <!-- Sumgrid: a small pivot table whose grand total (bottom right) is
+       picked out in amber. Colours match the app's own accent. -->
+  <rect width="144" height="144" rx="32" fill="#6D4AFF"/>
+  <rect x="26" y="30" width="92" height="84" rx="12" fill="#FFFFFF"/>
+  <path d="M26 42a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v16H26Z" fill="#E4DCFF"/>
+  <path d="M88 86h30v16a12 12 0 0 1-12 12H88Z" fill="#F5B83D"/>
+  <g stroke="#6D4AFF" stroke-width="4" stroke-opacity=".35">
+    <path d="M56 30v84M88 30v84M26 58h92M26 86h92"/>
+  </g>
 </svg>

@@ -1,4 +1,4 @@
-<title>Time in Status: aging and stuck issues gadget for Jira · Documentation</title>
+<title>Sumgrid: pivot tables and sums for Jira · Documentation</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -6,9 +6,9 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-HLG2699H0J');
 </script>
-<meta name="description" content="A Jira dashboard gadget that lists the work nobody is moving: time in progress, time waiting to start or time since last update, against a threshold you set, plus a time-in-status panel on every issue.">
+<meta name="description" content="Pivot tables for Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards.">
 <link rel="canonical" href="https://aging.vudia.site/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Time in Status Gadget for Jira", "description": "A Jira dashboard gadget that lists the work nobody is moving: time in progress, time waiting to start or time since last update, against a threshold you set, plus a time-in-status panel on every issue.", "applicationCategory": "BusinessApplication", "operatingSystem": "Jira Cloud (Atlassian Forge)", "url": "https://marketplace.atlassian.com/apps/3362333248", "publisher": {"@type": "Organization", "name": "Vudia", "email": "info@vudia.site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sumgrid: Pivot Tables & Sums for Jira", "description": "Pivot tables for Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards.", "applicationCategory": "BusinessApplication", "operatingSystem": "Jira Cloud (Atlassian Forge)", "url": "https://marketplace.atlassian.com/apps/3362333248", "publisher": {"@type": "Organization", "name": "Vudia", "email": "info@vudia.site"}}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="assets/favicon.ico" sizes="32x32">
@@ -19,7 +19,7 @@ gtag('config', 'G-HLG2699H0J');
   :root{
     --bg:#F6F8FC; --surface:#FFFFFF; --surface-sunk:#EEF2F9;
     --ink:#182338; --muted:#5C6B87; --faint:#93A1BC; --line:#DEE5F0;
-    --accent:#1868DB; --accent-ink:#0E4DA6; --accent-wash:#E9F0FD;
+    --accent:#6D4AFF; --accent-ink:#5235D6; --accent-wash:#EFEBFF;
     --ok:#1F9D6C; --amber:#B36B00; --danger:#C9372C;
     --code-bg:#0F1626; --code-ink:#DCE6FA;
     --shadow:0 1px 2px rgba(24,35,56,.04), 0 8px 24px -12px rgba(24,35,56,.12);
@@ -28,7 +28,7 @@ gtag('config', 'G-HLG2699H0J');
     :root:not([data-theme="light"]){
       --bg:#0A0E17; --surface:#12192A; --surface-sunk:#0E1422;
       --ink:#E7ECF6; --muted:#93A1BC; --faint:#5C6B87; --line:#232D42;
-      --accent:#6FA3FF; --accent-ink:#9BC0FF; --accent-wash:#152238;
+      --accent:#9B85FF; --accent-ink:#B9A9FF; --accent-wash:#211A3D;
       --ok:#4FCE99; --amber:#E3A53B; --danger:#F0776C;
       --code-bg:#080B13; --code-ink:#CBD9F5;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
@@ -37,7 +37,7 @@ gtag('config', 'G-HLG2699H0J');
   :root[data-theme="dark"]{
     --bg:#0A0E17; --surface:#12192A; --surface-sunk:#0E1422;
     --ink:#E7ECF6; --muted:#93A1BC; --faint:#5C6B87; --line:#232D42;
-    --accent:#6FA3FF; --accent-ink:#9BC0FF; --accent-wash:#152238;
+    --accent:#9B85FF; --accent-ink:#B9A9FF; --accent-wash:#211A3D;
     --ok:#4FCE99; --amber:#E3A53B; --danger:#F0776C;
     --code-bg:#080B13; --code-ink:#CBD9F5;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
@@ -123,45 +123,35 @@ gtag('config', 'G-HLG2699H0J');
   <aside>
     <a class="brand" href="/">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 144 144"><rect width="144" height="144" rx="32" fill="#1868DB"/><rect x="62" y="16" width="20" height="10" rx="4" fill="#FFFFFF"/><rect x="68" y="24" width="8" height="12" fill="#FFFFFF"/><rect x="103" y="36" width="10" height="16" rx="4" fill="#FFFFFF" transform="rotate(45 108 44)"/><circle cx="72" cy="82" r="44" fill="#FFFFFF"/><circle cx="72" cy="82" r="35" fill="#0B3D91"/><path d="M72 82 L72 52 A30 30 0 0 1 97.98 97 Z" fill="#57D9A3"/><path d="M72 82 L97.98 97 A30 30 0 0 1 57 107.98 Z" fill="#FFC400"/><path d="M72 82 L57 107.98 A30 30 0 0 1 42.46 76.79 Z" fill="#FF5630"/><circle cx="72" cy="82" r="6" fill="#FFFFFF"/></svg>
+        <svg viewBox="0 0 144 144" > <rect width="144" height="144" rx="32" fill="#6D4AFF"/> <rect x="26" y="30" width="92" height="84" rx="12" fill="#FFFFFF"/> <path d="M26 42a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v16H26Z" fill="#E4DCFF"/> <path d="M88 86h30v16a12 12 0 0 1-12 12H88Z" fill="#F5B83D"/> <g stroke="#6D4AFF" stroke-width="4" stroke-opacity=".35"> <path d="M56 30v84M88 30v84M26 58h92M26 86h92"/> </g> </svg>
       </div>
       <div>
-        <div class="brand-name">TIME IN STATUS</div>
+        <div class="brand-name">SUMGRID</div>
         <div class="brand-sub">by Vudia</div>
       </div>
     </a>
-
     <nav class="toc" id="toc">
       <span class="toc-group-label">Start</span>
       <a href="#overview">Overview</a>
-      <a href="#add-to-dashboard">Add to a dashboard</a>
-
-      <span class="toc-group-label">What to measure</span>
-      <a href="#measures">The three measures</a>
-      <a href="#waiting-vs-working">Waiting vs. working</a>
-      <a href="#health-zones">Health zones</a>
-      <a href="#days">Working days</a>
-
-      <span class="toc-group-label">What to include</span>
-      <a href="#scope">Scope</a>
-
-      <span class="toc-group-label">How to show it</span>
-      <a href="#what-you-see">What you see</a>
-      <a href="#display">Rows and wallboard</a>
-      <a href="#trend">Trend</a>
-      <a href="#export">Export to CSV</a>
-      <a href="#accessibility">Without colour</a>
-      <a href="#honesty">Partial pages</a>
-
-      <span class="toc-group-label">On the issue</span>
-      <a href="#issue-panel">Time in each status</a>
-
+      <a href="#open">Open Sumgrid</a>
+      <span class="toc-group-label">Build a report</span>
+      <a href="#source">Where the work items come from</a>
+      <a href="#layout">Rows, columns and values</a>
+      <a href="#show-as">Shares and Done %</a>
+      <a href="#templates">Templates</a>
+      <span class="toc-group-label">Read it</span>
+      <a href="#table">The table</a>
+      <a href="#drill-down">Work items behind a figure</a>
+      <a href="#export">Excel and CSV</a>
+      <span class="toc-group-label">Share it</span>
+      <a href="#save-share">Save and share</a>
+      <a href="#gadget">On a dashboard</a>
+      <a href="#permissions">Who sees what</a>
       <span class="toc-group-label">Reference</span>
+      <a href="#limits">Limits</a>
       <a href="#faq">FAQ</a>
       <a href="#support">Support</a>
-      <a href="/find-stuck-issues-jql">Finding stuck issues with JQL</a>
     </nav>
-
     <div class="meta-card">
       <div class="meta-row">
         <span class="meta-label">Vendor</span>
@@ -183,181 +173,171 @@ gtag('config', 'G-HLG2699H0J');
   </aside>
 
   <main>
-    <h1>Time in Status</h1>
-    <p class="subtitle">A Jira dashboard gadget that finds the work nobody is moving — how long items have been in progress, how long they waited to start, or how long since anyone touched them, with a threshold you set — plus a panel on every issue showing how long it spent in each status.</p>
-    <p class="lede">Jira reports ageing only as an average — its native Average Age Chart draws a line, never a list. The one thing a standup actually needs, <em>which</em> items are stuck, has to be reconstructed by hand. This gadget puts the list on the dashboard instead, sorted oldest first, coloured against a threshold that's either fixed or drawn from your own team's history.</p>
+    <h1>Sumgrid: pivot tables for Jira</h1>
+    <p class="subtitle">Group your Jira work items by any field, add up story points, estimates, time spent or any number, and click any figure to see the work items behind it.</p>
+    <p class="lede">A pivot table answers the questions a flat list can't: how many story points each person took on per sprint, how much time each epic has eaten against its estimate, which team's work is still in To Do. Sumgrid builds those tables from a space, a saved filter, a board or a JQL query, saves them as reports you can share, and puts any of them on a dashboard.</p>
 
     <div class="cta-row">
-      <a class="cta primary" href="#add-to-dashboard">Add to a dashboard →</a>
+      <a class="cta primary" href="#source">Build your first report →</a>
       <a class="cta" href="/privacy">Privacy policy</a>
       <a class="cta" href="/security">Security policy</a>
-      <a class="cta" href="mailto:info@vudia.site">Contact support</a>
+      <a class="cta" href="https://vudia.atlassian.net/servicedesk/customer/portals">Contact support</a>
     </div>
 
     <section id="overview">
       <h2>Overview</h2>
-      <p>The gadget answers one of three questions about a project, board, or slice of JQL — chosen in its settings, one at a time:</p>
       <div class="measure-grid">
-        <div class="measure-card"><h4>Time in progress</h4><p>How long has active work been active.</p></div>
-        <div class="measure-card"><h4>Time waiting to start</h4><p>How long has it sat in the backlog, untouched.</p></div>
-        <div class="measure-card"><h4>Time since last update</h4><p>What has nobody touched, whatever its status.</p></div>
+        <div class="measure-card"><h4>Pivot tables</h4><p>Up to two nested row fields, one column field and up to six values, with totals for every row and column.</p></div>
+        <div class="measure-card"><h4>Drill down</h4><p>Every figure opens the work items behind it, with columns you choose.</p></div>
+        <div class="measure-card"><h4>Reports and gadgets</h4><p>Save reports, share them with everyone on the site and show them on dashboards.</p></div>
       </div>
-      <p>Whichever you pick, the answer is a small dashboard rather than a single number buried in an average: four headline figures with their change since last week, every item drawn as a bar against your late and overdue lines, a 90-day trend, and the list of items itself, oldest first — see <a href="#what-you-see">What you see</a>.</p>
+      <p>Sumgrid only reads Jira. It never creates, edits or moves a work item.</p>
     </section>
 
-    <section id="add-to-dashboard">
-      <h2>Add to a dashboard</h2>
-      <ol class="steps">
-        <li>Open a Jira dashboard and choose <strong>Add gadget</strong> (or create a new dashboard first, from <strong>Dashboards → Create dashboard</strong>).</li>
-        <li>Search for <strong>Time in Status</strong> in the gadget catalogue (the gadget is called <strong>Time in Status &amp; Aging</strong>) and select <strong>Add</strong>.</li>
-        <li>The gadget opens straight into its settings. Pick a measure, narrow the scope if you want to, and choose how it should display — see below for what each setting does.</li>
-        <li>Select <strong>Save</strong>. The gadget loads immediately; no further setup is needed.</li>
-      </ol>
-      <p>Add it more than once to watch more than one thing at a time — one instance per board, or one per measure side by side. Each keeps its own settings and its own trend history.</p>
+    <section id="open">
+      <h2>Open Sumgrid</h2>
+      <p>After installation, open <strong>Apps → Sumgrid</strong> in Jira's top navigation. The left column lists reports: <strong>Favourites</strong>, <strong>My reports</strong> and <strong>Shared with everyone</strong>. <strong>New report</strong> opens a blank report or one of the <a href="#templates">templates</a>.</p>
     </section>
 
-    <section id="measures">
-      <h2>The three measures<span class="h2-note">Settings → What to measure → Measure</span></h2>
-      <h3>Time in progress</h3>
-      <p>The default. Scoped to <code class="field">statusCategory = "In Progress"</code>, dated from the field that records the last move between To Do, In Progress and Done. Answers how long active work has been active — classic ageing WIP.</p>
-      <h3>Time waiting to start</h3>
-      <p>Scoped to <code class="field">statusCategory = "To Do"</code>, dated the same way. This is the measure every ageing chart scoped to "in progress" categories cannot show you: an item filed sixty days ago and still sitting in the backlog is not in progress, so it's invisible to them. Here, it's the headline.</p>
-      <h3>Time since last update</h3>
-      <p>The widest net. Scoped to <code class="field">statusCategory != Done</code>, dated from the ordinary "last updated" field. Answers what nobody has touched, whatever column it's sitting in.</p>
-      <p>The three disagree often, and the disagreement is the point. An item started forty days ago but commented on yesterday is ageing, not stale. One started on Tuesday and left alone since is stale, not ageing. One that never started is neither — and is often the worst of the three.</p>
-      <p>None of the three ever reads an issue's changelog — every date used is an ordinary field on the issue, so a load stays a single, bounded search. The full status-by-status history of one issue is in the <a href="#issue-panel">issue panel</a> instead.</p>
-    </section>
-
-    <section id="waiting-vs-working">
-      <h2>Waiting vs. working</h2>
-      <p>For <strong>Time in progress</strong> only, the gadget also reports how long an item sat before anyone picked it up — the gap between when it was created and when it actually entered progress. You'll see it per row and as a median across the list.</p>
-      <p>It doesn't apply to the other two measures: for staleness, that same gap isn't a "wait" in the same sense, and for work that never started there was nothing to wait for yet.</p>
-    </section>
-
-    <section id="health-zones">
-      <h2>Health zones<span class="h2-note">Settings → What to measure → Health zones</span></h2>
-      <h3>Fixed</h3>
-      <p>A plain threshold in days that you set. An item past it is flagged; twice past, it's flagged more urgently.</p>
-      <h3>From the team's finished work</h3>
-      <p>Instead of a round number, the threshold is drawn from your own team's history: the 85th and 95th percentile of how long recently finished work actually took, over the last 180 days, in the same scope as the gadget. "Late" then means late relative to how this specific team works, not a guess.</p>
-      <p>This needs at least ten finished items in that window to mean anything statistically. Below that, the gadget falls back to a fixed threshold automatically and says so in the gadget itself, rather than pretending a distribution exists where there isn't one yet.</p>
-    </section>
-
-    <section id="days">
-      <h2>Working days<span class="h2-note">Settings → What to measure → Count weekends</span></h2>
-      <p>Ages are counted in working days by default. Counting calendar days instead means anything picked up on a Friday reads as three days old by Monday — every threshold quietly drifts two days a week, and work that was never actually late gets flagged anyway. Tick <strong>Count weekends</strong> if you'd rather use calendar days; the gadget always states which one it's using.</p>
-    </section>
-
-    <section id="scope">
-      <h2>Scope<span class="h2-note">Settings → What to include</span></h2>
-      <p>Narrow what the gadget looks at using any combination of the following — they compose, rather than replace each other:</p>
+    <section id="source">
+      <h2>Where the work items come from<span class="h2-note">Report → Space · Saved filter · Board · JQL</span></h2>
       <div class="settings-wrap">
         <table class="settings">
-          <tr><th>Setting</th><th>What it does</th></tr>
-          <tr><td class="field">Board</td><td>Scopes to a specific board's own filter. Leave on <em>All boards</em> to look everywhere you have access.</td></tr>
-          <tr><td class="field">Project key</td><td>Narrows to one project. Combines with a board rather than overriding it.</td></tr>
-          <tr><td class="field">Epic or parent</td><td>Only work filed under a specific parent issue.</td></tr>
-          <tr><td class="field">Release</td><td>Only work in one fix version, entered by name — for example <code class="field">2.4.0</code>. If several projects use the same release name, add a project key as well to keep to one of them.</td></tr>
-          <tr><td class="field">Active sprint only</td><td>Only issues in the sprint currently running. Shows nothing where the scope has no sprint at all — a Kanban board, for instance.</td></tr>
-          <tr><td class="field">Extra JQL filter</td><td>Any additional JQL, ANDed onto everything above — for anything the other fields don't cover.</td></tr>
+          <tr><th>Source</th><th>What it reads</th></tr>
+          <tr><td class="field">Space</td><td>Every work item in one space (project).</td></tr>
+          <tr><td class="field">Saved filter</td><td>The work items of a filter saved in Jira. A change to the filter changes the report.</td></tr>
+          <tr><td class="field">Board</td><td>The work items on a board, as the board shows them.</td></tr>
+          <tr><td class="field">JQL</td><td>Any JQL query, for example <code class="field">project in (APP, WEB) AND created &gt;= -90d</code>.</td></tr>
         </table>
       </div>
-      <p>The health-zone baseline is scoped the same way as the gadget itself, with one deliberate exception: it ignores <strong>Active sprint only</strong>, because a single sprint's worth of finished work is a handful of items, not a distribution worth drawing percentiles from.</p>
+      <p>With a space, a filter or a board you can add more JQL in <strong>Narrow down with JQL</strong>, for example <code class="field">statusCategory != Done</code>. Any <code class="field">ORDER BY</code> is ignored: the table sorts itself.</p>
     </section>
 
-    <section id="what-you-see">
-      <h2>What you see</h2>
-      <h3>Headline figures</h3>
-      <p>Four tiles across the top: how many items match, how many are past the late threshold (and what share of the total that is), the median age, and the oldest item. Each shows its change since the same day last week — <span class="chip chip-danger">▲ +3</span> means three more than a week ago, which for stuck work is the wrong direction — and a bar underneath that puts the figure in context: the split between fresh, late and overdue, or how far the median and the oldest item sit from the overdue line.</p>
-      <p>The weekly change needs a week of history first; until then the tile says <em>no history yet</em>.</p>
-      <h3>Every item, by age</h3>
-      <p>Each item is one bar, oldest on the left, coloured by its zone. Two dashed lines mark where <span class="chip chip-warn">late</span> and <span class="chip chip-danger">overdue</span> start, so you can see at a glance how far past the line the worst items are. Hover a bar for its key, summary, status and assignee; click it to open the issue.</p>
-      <h3>Stuck items</h3>
-      <p>The items themselves, oldest first: key, summary, assignee, status, age, and a zone badge — <span class="chip chip-ok">Fresh</span> <span class="chip chip-warn">Late</span> <span class="chip chip-danger">Overdue</span>. Statuses are coloured by what they mean (in progress, in review, blocked, waiting, to do) so a column of them scans quickly. Sort by key or age from the column headers, click a row to open the issue, or use <strong>Open in Jira</strong> for the same query in the issue navigator. <strong>CSV</strong> downloads the list as a spreadsheet — see <a href="#export">Export to CSV</a>.</p>
-      <p>The layout follows the space it has: in a narrow dashboard column the tiles stack and the less important columns step aside, so nothing overlaps. Light and dark both follow Jira's own theme.</p>
+    <section id="layout">
+      <h2>Rows, columns and values</h2>
+      <h3>Rows</h3>
+      <p>The field each row of the table stands for: assignee, reporter, status, status category, work type, priority, space, parent (epic), fix version, component, label, resolution, created or resolved by month or week, due date by month, and any custom field that holds a user, a select list, a version, a date or a sprint. Add a <strong>second level</strong> to nest one field inside another, for example parent → assignee.</p>
+      <h3>Columns</h3>
+      <p>Optional. A field spread across the top, for example sprint or status category. Leave it empty for a plain list of totals.</p>
+      <h3>Values</h3>
+      <p>What each cell adds up, up to six at once:</p>
+      <ul>
+        <li><strong>Work items</strong>: the count;</li>
+        <li><strong>time tracking</strong>: original estimate, remaining estimate, time spent, and time spent or estimated including subtasks, all in hours;</li>
+        <li><strong>any number field</strong>: story points, story point estimate, business value and number fields from other apps.</li>
+      </ul>
+      <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Averages, minimums and maximums skip work items where the field is empty.</p>
     </section>
 
-    <section id="display">
-      <h2>Rows and wallboard<span class="h2-note">Settings → How to show it</span></h2>
-      <h3>Row limit</h3>
-      <p>Up to 100 rows. Past the limit, the figures the gadget reports stay true — the total, for instance, is never just the row count — only the list and chart show the oldest items rather than all of them. See <a href="#honesty">Partial pages</a> below for exactly what stays exact and what doesn't.</p>
-      <h3>Wallboard layout</h3>
-      <p>A different layout entirely, meant for a dashboard cycling on a television across a room: large figures, the five worst items, no table, no chart, no pagination.</p>
+    <section id="show-as">
+      <h2>Shares and Done %</h2>
+      <p><strong>Show values as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it.</p>
+      <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
-    <section id="trend">
-      <h2>Trend</h2>
-      <p>Alongside the current snapshot ("Now"), a second tab plots the last 90 days: the total count and how many were past the zone, day by day, plus whether that number is rising or falling recently.</p>
-      <p>History is written once a day, the first time the gadget loads. An ordinary load reads back a single point — the one from a week earlier, for the "vs. last week" figures — and the full 90 days are read only when you open the Trend tab. Changing the measure, board, project, release, or filter starts a fresh series: the old points would otherwise silently become answers to a different question, drawn on the same line.</p>
+    <section id="templates">
+      <h2>Templates</h2>
+      <p><strong>New report</strong> offers four starting points. Each fills in the layout; you choose the source.</p>
+      <ul>
+        <li><strong>Story points by assignee and sprint</strong>: shown when the site has a sprint field and a story point field. Where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in.</li>
+        <li><strong>Time spent vs estimate by epic</strong></li>
+        <li><strong>Work items by type and status</strong></li>
+        <li><strong>Created vs resolved by month</strong></li>
+      </ul>
+    </section>
+
+    <section id="table">
+      <h2>The table</h2>
+      <ul>
+        <li>Totals for every row, every column and the whole table, in the last row and column.</li>
+        <li>Cells are shaded by size, so the largest figures stand out.</li>
+        <li>Rows start with the largest first; months, weeks, sprints and status categories keep their natural order. Click a column header to sort by it. Empty groups, such as <em>Unassigned</em>, always come last.</li>
+        <li>With two row levels, the arrow next to a group collapses or expands it.</li>
+        <li>A work item in a field with several values, such as two labels or two sprints, appears under each of them, but is counted once in the totals.</li>
+      </ul>
+    </section>
+
+    <section id="drill-down">
+      <h2>Work items behind a figure</h2>
+      <p>Click any figure to list its work items under the table. Click a work item to open it.</p>
+      <ul>
+        <li><strong>Columns</strong> chooses what the list shows besides key and summary: any field a report can group by, created, updated, due and resolved dates, time tracking and number fields, up to twelve. The choice is saved with the report.</li>
+        <li>Click a column header to sort.</li>
+        <li><strong>Open in Jira search</strong> opens the same work items in Jira's search, where you can bulk-change them. For a board source this lists them by key, up to 500.</li>
+      </ul>
     </section>
 
     <section id="export">
-      <h2>Export to CSV<span class="h2-note">Stuck items → CSV</span></h2>
-      <p>The <strong>CSV</strong> button above the list downloads every loaded item — all rows up to the row limit, not only the ten on screen — in the order the table is sorted. Each row has the key, summary, status, assignee, priority, issue type, age and zone; for <strong>Time in progress</strong> it also has how long the item waited before work started. The age column says whether it is counted in working or calendar days.</p>
-      <p>The file opens directly in Excel, Numbers or Google Sheets, with names in any language intact. The file is built in your browser; nothing is sent anywhere.</p>
+      <h2>Excel and CSV<span class="h2-note">Report → Export</span></h2>
+      <p><strong>Excel</strong> downloads a workbook with two sheets: the pivot table as you see it, totals included, and <strong>Work items</strong>, one row per work item with the list's columns and every field the report uses. Numbers are real numbers, so Excel can add them up again; hours are in decimal hours.</p>
+      <p><strong>CSV</strong> downloads the pivot table alone. Both files are made in your browser.</p>
     </section>
 
-    <section id="accessibility">
-      <h2>Reading it without colour</h2>
-      <p>Every zone is written as well as coloured: each item carries a <span class="chip chip-ok">Fresh</span>, <span class="chip chip-warn">Late</span> or <span class="chip chip-danger">Overdue</span> badge with an icon, and the threshold lines on the chart are labelled with their day counts. Colour follows the same zone, so the two can never disagree — and the gadget stays legible in greyscale, to a screen reader, or on a black-and-white printout.</p>
+    <section id="save-share">
+      <h2>Save and share</h2>
+      <ul>
+        <li><strong>Save report</strong> keeps the source, the layout and the list's columns under the report's name. The data itself is read again from Jira every time the report opens.</li>
+        <li>Under the name, choose <strong>Only me</strong> or <strong>Everyone on this site can see</strong>.</li>
+        <li>Only the person who made a report can change or delete it. Anyone else can try changes on screen and keep them with <strong>Save as my copy</strong>.</li>
+        <li>The star adds a report to your <strong>Favourites</strong>.</li>
+        <li>Each report has its own address, so you can bookmark it or send the link.</li>
+      </ul>
     </section>
 
-    <section id="honesty">
-      <h2>What a partial page can honestly claim</h2>
-      <p>When there are more items than the row limit, the gadget still orders by the exact field it measures — so the rows it shows are genuinely the oldest ones, not an arbitrary sample. That makes it possible to say, precisely, what each headline figure can and can't claim:</p>
+    <section id="gadget">
+      <h2>On a dashboard</h2>
+      <ol class="steps">
+        <li>Open a Jira dashboard, choose <strong>Edit</strong>, then <strong>Add gadget</strong>, and search for <strong>Sumgrid</strong>.</li>
+        <li>In the gadget's settings, pick a report (yours, or one shared with everyone) and how many rows to show, from 1 to 100.</li>
+        <li>Select <strong>Save</strong>. The gadget shows the report's table and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
+      </ol>
+      <p>Add the gadget more than once to show several reports side by side.</p>
+    </section>
+
+    <section id="permissions">
+      <h2>Who sees what</h2>
+      <p>Sumgrid reads work items as the person looking at the report, with that person's Jira permissions. Two people opening the same shared report can see different figures if they can see different work items. A shared report never shows anyone a work item they could not already find in Jira.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
       <div class="settings-wrap">
         <table class="settings">
-          <tr><th>Figure</th><th>On a truncated page</th></tr>
-          <tr><td class="field">Oldest</td><td>Exact — it's always the first row.</td></tr>
-          <tr><td class="field">Total</td><td>Exact — fetched separately whenever the page is a slice.</td></tr>
-          <tr><td class="field">Past the zone</td><td>Exact only if the page's youngest row is already under the threshold; shown as e.g. <code class="field">5+</code> otherwise.</td></tr>
-          <tr><td class="field">Median</td><td>Not knowable from a slice — the tile shows a dash instead of guessing.</td></tr>
-          <tr><td class="field">Chart &amp; list</td><td>Cover only the rows shown, and say so.</td></tr>
+          <tr><th>What</th><th>Limit</th></tr>
+          <tr><td class="field">Work items per report</td><td>10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source.</td></tr>
+          <tr><td class="field">Row levels</td><td>2</td></tr>
+          <tr><td class="field">Columns shown</td><td>40. The report says how many more there are.</td></tr>
+          <tr><td class="field">Values</td><td>6</td></tr>
+          <tr><td class="field">List columns</td><td>12, besides key and summary</td></tr>
+          <tr><td class="field">Gadget rows</td><td>1 to 100</td></tr>
         </table>
       </div>
-    </section>
-
-    <section id="issue-panel">
-      <h2>Time in each status<span class="h2-note">Issue view → Time in Status</span></h2>
-      <p>Every issue gets a <strong>Time in Status</strong> panel in the right-hand column of the issue view, next to Details. Expand it to see:</p>
-      <ul>
-        <li>how long the issue has been in its current status, and how long since it was created;</li>
-        <li>one row per status it has been in, with the time spent there and its share of the issue's life — the current status is outlined;</li>
-        <li><code class="field">×2</code>, <code class="field">×3</code> next to a status the issue entered more than once — the time is added up across visits;</li>
-        <li>how many times the status changed, and how many of those went back to an earlier status, such as review sent back to development.</li>
-      </ul>
-      <p>Times are in calendar time, down to hours and minutes for short stays. A status renamed since keeps all its time under its current name.</p>
-      <p>Unlike the gadget, the panel reads the issue's change history — only for the one issue you are looking at, only when you open the panel, and as you, so it never shows anything you couldn't already see in the issue's History tab. On an issue with a very long history — over 2,000 changes — the panel reads the most recent 2,000, counts time from the first of them, and says from which date.</p>
     </section>
 
     <section id="faq">
       <h2>FAQ</h2>
       <dl class="faq">
         <dt>Does it change anything in Jira?</dt>
-        <dd>No. The app only reads — it has no permission to create, edit, transition, or comment on an issue.</dd>
-        <dt>What data does it store?</dt>
-        <dd>One anonymous daily count per gadget, used for the Trend tab and the "vs. last week" figures. No names, no issue keys, no account IDs. Full detail in the <a href="/privacy">privacy policy</a>.</dd>
-        <dt>Why does it say my health zones fell back to a fixed threshold?</dt>
-        <dd>Percentile zones need at least ten finished items in the last 180 days in the same scope. Below that, there's no distribution to draw a percentile from, so the gadget uses your fixed threshold instead and says so on screen.</dd>
-        <dt>Why is "Time waiting to start" showing items I don't expect?</dt>
-        <dd>It includes everything in the To Do category, including work bounced back out of progress — not only freshly filed issues.</dd>
-        <dt>What does "vs. last week" compare against?</dt>
-        <dd>The gadget's own snapshot from seven days earlier (or the nearest day either side). A gadget that is new, or was not opened a week ago, shows <em>no history yet</em> until it has one.</dd>
-        <dt>Can I export the list?</dt>
-        <dd>Yes — the <strong>CSV</strong> button above the list downloads every loaded row. See <a href="#export">Export to CSV</a>.</dd>
-        <dt>Where do I see how long one issue spent in each status?</dt>
-        <dd>In the <strong>Time in Status</strong> panel on the issue itself. See <a href="#issue-panel">Time in each status</a>.</dd>
-        <dt>Can I add it more than once?</dt>
-        <dd>Yes — each instance keeps its own settings and its own trend history, so you can watch several boards, projects, or measures side by side.</dd>
+        <dd>No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item.</dd>
+        <dt>What does it store?</dt>
+        <dd>The reports you save: name, sharing, source and layout, with the account that made each, and each person's favourites. No work item data. Details are in the <a href="/privacy">privacy policy</a>.</dd>
+        <dt>Why does a shared report show different numbers to a colleague?</dt>
+        <dd>Each person sees the work items their own Jira permissions allow. See <a href="#permissions">Who sees what</a>.</dd>
+        <dt>Why does an item appear in two rows?</dt>
+        <dd>It has two values in that field, for example two labels or it was carried over between two sprints. The totals still count it once.</dd>
+        <dt>My story point field is missing from the values.</dt>
+        <dd>Values list fields Jira types as numbers. A story point field from another app that stores text cannot be added up.</dd>
+        <dt>Can I put the same report on several dashboards?</dt>
+        <dd>Yes. Every gadget showing it updates when the report changes.</dd>
       </dl>
     </section>
 
     <section id="support">
       <h2>Support</h2>
-      <p>Questions, bug reports, or feature requests: <a href="mailto:info@vudia.site">info@vudia.site</a>.</p>
+      <p>Questions, bug reports or feature requests: open a request on the <a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a>.</p>
     </section>
 
-    <div class="colophon">Time in Status is built on Atlassian Forge and runs entirely on Atlassian's infrastructure. See the <a href="/privacy">privacy policy</a> for exactly what it reads, writes, and stores.</div>
+    <div class="colophon">Sumgrid is made by Vudia. See the <a href="/privacy">privacy policy</a> for exactly what it reads and stores.</div>
   </main>
 </div>
 
