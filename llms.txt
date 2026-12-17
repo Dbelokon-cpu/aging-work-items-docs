@@ -8,6 +8,6 @@ Support: https://vudia.atlassian.net/servicedesk/customer/portals
 
 ## Docs
 
-- [Overview and user guide](https://aging.vudia.site/): Building pivot reports from a space, filter, board or JQL; rows, columns and values; formula values (A ÷ B as %, A − B); running totals; the tree view of epics, stories and subtasks with rolled-up totals; bar, line and donut charts; lead time, cycle time and time in each status; timesheets of logged hours by person and day; quick filters, highlight thresholds and over-estimate or overdue warnings; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits.
+- [Overview and user guide](https://aging.vudia.site/): Building pivot reports from a space, filter, board or JQL; rows, columns and values; formula values (A ÷ B as %, A − B); running totals; grouping by quarter, year or number value; top N rows with Other; the tree view of epics, stories and subtasks with rolled-up totals; bar, line and donut charts; lead time, cycle time and time in each status; timesheets of logged hours by person and day; quick filters, highlight thresholds and over-estimate or overdue warnings; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits.
 - [Privacy policy](https://aging.vudia.site/privacy): What Sumgrid reads from Jira, what it stores (saved reports and favourites) and what it never touches.
 - [Security policy](https://aging.vudia.site/security): How Sumgrid is built on Atlassian Forge, what it can access, and how to report a security issue.
