@@ -139,6 +139,9 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#layout">Rows, columns and values</a>
       <a href="#show-as">Shares and Done %</a>
       <a href="#tree">Tree: epics, stories, subtasks</a>
+      <a href="#time-in-status">Time in status</a>
+      <a href="#charts">Charts</a>
+      <a href="#timesheet">Timesheet</a>
       <a href="#templates">Templates</a>
       <span class="toc-group-label">Read it</span>
       <a href="#table">The table</a>
@@ -190,6 +193,7 @@ gtag('config', 'G-HLG2699H0J');
       <div class="measure-grid">
         <div class="measure-card"><h4>Pivot tables</h4><p>Up to two nested row fields, one column field and up to six values, with totals for every row and column.</p></div>
         <div class="measure-card"><h4>Tree</h4><p>Epics, stories and subtasks in one view, each line adding up everything below it.</p></div>
+        <div class="measure-card"><h4>Charts and timesheets</h4><p>Bars, lines and donuts over any report, hours logged by person and day, lead and cycle time.</p></div>
         <div class="measure-card"><h4>Drill down</h4><p>Every figure opens the work items behind it, with columns you choose.</p></div>
         <div class="measure-card"><h4>Reports and gadgets</h4><p>Save reports, share them with everyone on the site and show them on dashboards.</p></div>
       </div>
@@ -218,7 +222,7 @@ gtag('config', 'G-HLG2699H0J');
     <section id="layout">
       <h2>Rows, columns and values</h2>
       <h3>Rows</h3>
-      <p>The field each row of the table stands for: assignee, reporter, status, status category, work type, priority, space, parent (epic), fix version, component, label, resolution, created or resolved by month or week, due date by month, and any custom field that holds a user, a select list, a version, a date or a sprint. Add a <strong>second level</strong> to nest one field inside another, for example parent → assignee.</p>
+      <p>The field each row of the table stands for: assignee, reporter, status, status category, work type, priority, space, parent (epic), fix version, component, label, resolution, created or resolved by month or week, due date by month, and any custom field that holds a user, a select list, a version, a date or a sprint. <strong>Work item</strong> gives each work item its own row. Add a <strong>second level</strong> to nest one field inside another, for example parent → assignee.</p>
       <h3>Columns</h3>
       <p>Optional. A field spread across the top, for example sprint or status category. Leave it empty for a plain list of totals.</p>
       <h3>Values</h3>
@@ -226,9 +230,45 @@ gtag('config', 'G-HLG2699H0J');
       <ul>
         <li><strong>Work items</strong>: the count;</li>
         <li><strong>time tracking</strong>: original estimate, remaining estimate, time spent, and time spent or estimated including subtasks, all in hours;</li>
-        <li><strong>any number field</strong>: story points, story point estimate, business value and number fields from other apps.</li>
+        <li><strong>any number field</strong>: story points, story point estimate, business value and number fields from other apps;</li>
+        <li><strong>time in status</strong>, in days: see <a href="#time-in-status">Time in status</a>.</li>
       </ul>
       <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Averages, minimums and maximums skip work items where the field is empty.</p>
+    </section>
+
+    <section id="time-in-status">
+      <h2>Time in status<span class="h2-note">Values → Time in status</span></h2>
+      <p>These values are worked out from each work item's dates and status history, in days, and start as an <strong>Average</strong>:</p>
+      <ul>
+        <li><strong>Lead time (created → resolved)</strong>: for resolved work items.</li>
+        <li><strong>Cycle time (started → resolved)</strong>: from the first move into an In Progress kind of status to resolution. Work moved straight from To Do to Done has no cycle time.</li>
+        <li><strong>Age of open work (created → now)</strong>: for unresolved work items.</li>
+        <li><strong>Time in current status</strong>: since the last status change.</li>
+        <li><strong>Time in &lt;status&gt;</strong>, one for every status on the site: all the time spent there, counting every return. Statuses with the same name in different spaces add up together.</li>
+      </ul>
+      <p>Add them to the work item list too, from <strong>Columns</strong>. Reading status history takes a moment for large reports; only values that need it read it.</p>
+    </section>
+
+    <section id="charts">
+      <h2>Charts<span class="h2-note">Report → View → Bars · Lines · Donut</span></h2>
+      <p>A chart of the report's first value appears above the table.</p>
+      <ul>
+        <li><strong>Bars</strong>: one bar per row, largest first, split by the column field when there is one. Up to 25 bars.</li>
+        <li><strong>Lines</strong>: along the column field, one line per row. When the rows are months, weeks or sprints, they run along the bottom and each column value gets a line.</li>
+        <li><strong>Donut</strong>: each row's share of the total.</li>
+      </ul>
+      <p>Charts show up to eight series; the rest are added up as one grey "more" entry. Hover for the figures, and click a bar, point or slice to list its work items, as with the table.</p>
+    </section>
+
+    <section id="timesheet">
+      <h2>Timesheet<span class="h2-note">Report → View → Timesheet</span></h2>
+      <p>A timesheet adds up the time people logged on the source's work items, by who logged it and when.</p>
+      <ul>
+        <li><strong>Period</strong>: this week, last week, this month, last month, the last 30 days, or your own dates. Dates follow your own calendar.</li>
+        <li>It starts as hours by person and day for short periods, by week up to two months, and by month after that. Every day or week of the period gets a column, so gaps show; weekends are shaded.</li>
+        <li><strong>Logged by</strong>, <strong>Logged on</strong> (day, week or month) and <strong>Time logged</strong> join the usual rows, columns and values: try epic → work item by person, or a space by week.</li>
+        <li>Hours count on the day the worklog was logged for. Clicking a figure lists the worklogs behind it, with the day, the person and the time.</li>
+      </ul>
     </section>
 
     <section id="show-as">
@@ -252,9 +292,10 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers five starting points. Each fills in the layout; you choose the source.</p>
+      <p><strong>New report</strong> offers six starting points. Each fills in the layout; you choose the source.</p>
       <ul>
         <li><strong>Story points by assignee and sprint</strong>: shown when the site has a sprint field and a story point field. Where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in.</li>
+        <li><strong>Timesheet: hours by person and day</strong>: this week's logged time.</li>
         <li><strong>Epics with their stories and subtasks</strong>: a <a href="#tree">tree</a> of open epics with story points, estimates and time spent.</li>
         <li><strong>Time spent vs estimate by epic</strong></li>
         <li><strong>Work items by type and status</strong></li>
@@ -345,6 +386,8 @@ gtag('config', 'G-HLG2699H0J');
         <dd>It has two values in that field, for example two labels or it was carried over between two sprints. The totals still count it once.</dd>
         <dt>My story point field is missing from the values.</dt>
         <dd>Values list fields Jira types as numbers. A story point field from another app that stores text cannot be added up.</dd>
+        <dt>Why does a timesheet show fewer hours than Jira's time spent?</dt>
+        <dd>A timesheet counts only worklogs dated inside its period, on work items the source includes. Time spent is everything ever logged.</dd>
         <dt>Why is an epic in the tree in italics?</dt>
         <dd>It isn't in the report's source; <strong>Show parents</strong> added it so you can see where the work belongs. Its own estimate and time are left out of the totals.</dd>
         <dt>Can I put the same report on several dashboards?</dt>

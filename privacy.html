@@ -278,7 +278,10 @@ gtag('config', 'G-HLG2699H0J');
       <p>When a report or a dashboard gadget opens, the app reads, live and as the person looking at it:</p>
       <ul>
         <li>the work items of the report's source (a space, a saved filter, a board or a JQL query), with only the fields the report uses: for example summary, status, assignee, sprint, story points or time tracking, and the fields chosen for the work item list;</li>
-        <li>the list of fields on the site, and the spaces, saved filters and boards offered when choosing a source.</li>
+        <li>for tree reports, the children and parents of those work items;</li>
+        <li>for time in status values, the status history of those work items;</li>
+        <li>for timesheets, the worklogs of those work items in the chosen period: who logged them, the day and the time logged (worklog comments are not used);</li>
+        <li>the list of fields and statuses on the site, and the spaces, saved filters and boards offered when choosing a source.</li>
       </ul>
       <p>Everything read is shown back to the same person, in the same way as if they had run the search in Jira themselves. Nobody sees a work item they could not already see in Jira.</p>
     </section>
