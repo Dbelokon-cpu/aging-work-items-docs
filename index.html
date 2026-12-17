@@ -137,7 +137,7 @@ gtag('config', 'G-HLG2699H0J');
       <span class="toc-group-label">Build a report</span>
       <a href="#source">Where the work items come from</a>
       <a href="#layout">Rows, columns and values</a>
-      <a href="#show-as">Shares and Done %</a>
+      <a href="#show-as">Shares, running totals and Done %</a>
       <a href="#tree">Tree: epics, stories, subtasks</a>
       <a href="#time-in-status">Time in status</a>
       <a href="#charts">Charts</a>
@@ -237,6 +237,14 @@ gtag('config', 'G-HLG2699H0J');
         <li><strong>Over estimate</strong>: time spent beyond the original estimate, in hours, for work items that have an estimate.</li>
       </ul>
       <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Averages, minimums and maximums skip work items where the field is empty.</p>
+      <h3>Formulas</h3>
+      <p><strong>Add a formula</strong> works out a value from two fields, A and B, for every cell:</p>
+      <ul>
+        <li><strong>÷ as %</strong>: A as a percentage of B, for example time spent against the original estimate;</li>
+        <li><strong>÷</strong>: A divided by B, for example hours per story point;</li>
+        <li><strong>−</strong> and <strong>+</strong>: the difference or the sum, for example estimate minus time spent.</li>
+      </ul>
+      <p>Each side is added up over the cell's work items first, then the formula is applied, so a total row shows the formula of the totals, not a sum of percentages. A cell where B is empty or zero shows a dash. Formulas take highlight rules like any other value.</p>
     </section>
 
     <section id="time-in-status">
@@ -275,8 +283,9 @@ gtag('config', 'G-HLG2699H0J');
     </section>
 
     <section id="show-as">
-      <h2>Shares and Done %</h2>
-      <p><strong>Show values as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it.</p>
+      <h2>Shares, running totals and Done %</h2>
+      <p><strong>Show values as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it. Formulas keep their own figure.</p>
+      <p><strong>Running total</strong> adds each cell to the ones before it, along time: with months, weeks or sprints across the top it runs left to right; with them down the side it runs top to bottom, for example work items created up to each week, split by status. Without dates it follows the columns, or the rows when there are none. A work item in several sprints counts once. Charts and exports show the same running figures.</p>
       <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
@@ -297,7 +306,7 @@ gtag('config', 'G-HLG2699H0J');
     <section id="filters">
       <h2>Quick filters<span class="h2-note">Report → Filters</span></h2>
       <p>Add up to four fields under <strong>Filters</strong>, for example assignee, sprint or work type. A dropdown for each appears above the report, listing the values found in its work items with how many each has. Tick values to narrow the table, the chart, the tree or the timesheet at once; the toolbar then says <strong>filtered</strong>.</p>
-      <p>The fields are saved with the report. The values you tick last while the report is open, so everyone who opens a shared report starts from the full picture. Dashboard gadgets show the same dropdowns, and each viewer's picks there last until the dashboard reloads.</p>
+      <p>The fields are saved with the report. The values you tick last while the report is open. To have the report always open with some values ticked, tick them and choose <strong>Open the report with these picks</strong>, then save the report; everyone who opens it, and its dashboard gadgets, start from those picks and can change them for themselves. Dashboard gadgets show the same dropdowns, and each viewer's picks there last until the dashboard reloads.</p>
     </section>
 
     <section id="highlights">
