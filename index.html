@@ -142,6 +142,8 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#time-in-status">Time in status</a>
       <a href="#charts">Charts</a>
       <a href="#timesheet">Timesheet</a>
+      <a href="#filters">Quick filters</a>
+      <a href="#highlights">Highlights and warnings</a>
       <a href="#templates">Templates</a>
       <span class="toc-group-label">Read it</span>
       <a href="#table">The table</a>
@@ -231,7 +233,8 @@ gtag('config', 'G-HLG2699H0J');
         <li><strong>Work items</strong>: the count;</li>
         <li><strong>time tracking</strong>: original estimate, remaining estimate, time spent, and time spent or estimated including subtasks, all in hours;</li>
         <li><strong>any number field</strong>: story points, story point estimate, business value and number fields from other apps;</li>
-        <li><strong>time in status</strong>, in days: see <a href="#time-in-status">Time in status</a>.</li>
+        <li><strong>time in status</strong>, in days: see <a href="#time-in-status">Time in status</a>;</li>
+        <li><strong>Over estimate</strong>: time spent beyond the original estimate, in hours, for work items that have an estimate.</li>
       </ul>
       <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Averages, minimums and maximums skip work items where the field is empty.</p>
     </section>
@@ -288,6 +291,21 @@ gtag('config', 'G-HLG2699H0J');
         <li>Excel and CSV export every line, indented by level, with a level number and the totals.</li>
       </ul>
       <p>Rows, columns and shares apply to the pivot view only; switching views keeps them for when you switch back.</p>
+    </section>
+
+
+    <section id="filters">
+      <h2>Quick filters<span class="h2-note">Report → Filters</span></h2>
+      <p>Add up to four fields under <strong>Filters</strong>, for example assignee, sprint or work type. A dropdown for each appears above the report, listing the values found in its work items with how many each has. Tick values to narrow the table, the chart, the tree or the timesheet at once; the toolbar then says <strong>filtered</strong>.</p>
+      <p>The fields are saved with the report. The values you tick last while the report is open, so everyone who opens a shared report starts from the full picture. Dashboard gadgets always show the whole report.</p>
+    </section>
+
+    <section id="highlights">
+      <h2>Highlights and warnings</h2>
+      <h3>Highlight figures</h3>
+      <p>The flag on a value sets a rule such as <em>above 40</em> or <em>below 5</em>. Figures that cross it turn red in the table, the tree and the dashboard gadget. Numbers are as shown: hours for time tracking, days for time in status.</p>
+      <h3>Warnings</h3>
+      <p>With <strong>Warnings</strong> on, the toolbar points out work items with more time spent than their original estimate, and open work items past their due date. Click a warning to list those work items. Turn it off in the report's layout.</p>
     </section>
 
     <section id="templates">
@@ -367,6 +385,7 @@ gtag('config', 'G-HLG2699H0J');
           <tr><td class="field">Tree levels loaded</td><td>6 below the source and 6 above it. Children count towards the 10,000 work items.</td></tr>
           <tr><td class="field">Columns shown</td><td>40. The report says how many more there are.</td></tr>
           <tr><td class="field">Values</td><td>6</td></tr>
+          <tr><td class="field">Quick filter fields</td><td>4</td></tr>
           <tr><td class="field">List columns</td><td>12, besides key and summary</td></tr>
           <tr><td class="field">Gadget rows</td><td>1 to 100</td></tr>
         </table>
