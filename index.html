@@ -138,6 +138,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#source">Where the work items come from</a>
       <a href="#layout">Rows, columns and values</a>
       <a href="#show-as">Shares and Done %</a>
+      <a href="#tree">Tree: epics, stories, subtasks</a>
       <a href="#templates">Templates</a>
       <span class="toc-group-label">Read it</span>
       <a href="#table">The table</a>
@@ -188,6 +189,7 @@ gtag('config', 'G-HLG2699H0J');
       <h2>Overview</h2>
       <div class="measure-grid">
         <div class="measure-card"><h4>Pivot tables</h4><p>Up to two nested row fields, one column field and up to six values, with totals for every row and column.</p></div>
+        <div class="measure-card"><h4>Tree</h4><p>Epics, stories and subtasks in one view, each line adding up everything below it.</p></div>
         <div class="measure-card"><h4>Drill down</h4><p>Every figure opens the work items behind it, with columns you choose.</p></div>
         <div class="measure-card"><h4>Reports and gadgets</h4><p>Save reports, share them with everyone on the site and show them on dashboards.</p></div>
       </div>
@@ -235,11 +237,25 @@ gtag('config', 'G-HLG2699H0J');
       <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
+    <section id="tree">
+      <h2>Tree: epics, stories, subtasks<span class="h2-note">Report → View → Tree</span></h2>
+      <p>The <strong>Tree</strong> view lists work items under their parents: epics, then their stories and tasks, then subtasks. Every figure on a line adds up the work item itself and everything below it, so an epic's line shows the story points, estimates and time of its whole branch. Done % works the same way.</p>
+      <ul>
+        <li><strong>Add the work items below</strong>: also loads the children of the source's work items, level by level, even when the source doesn't include them. With a source of <code>issuetype = Epic</code>, the tree shows each epic with all its work.</li>
+        <li><strong>Show parents</strong>: adds the epics and parents that the source's work items belong to, so a sprint's work lines up under its epics. These parents appear in italics and their own numbers are not counted, so the totals cover only the source's work.</li>
+        <li>The arrow next to a line opens or closes it; <strong>Expand all</strong> and <strong>Collapse all</strong> do it for the whole tree. Click a column header to sort; the order applies at every level.</li>
+        <li><strong>Columns</strong> picks the fields shown for each work item, as in the <a href="#drill-down">work item list</a>. Click a figure to list the work items it adds up.</li>
+        <li>Excel and CSV export every line, indented by level, with a level number and the totals.</li>
+      </ul>
+      <p>Rows, columns and shares apply to the pivot view only; switching views keeps them for when you switch back.</p>
+    </section>
+
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers four starting points. Each fills in the layout; you choose the source.</p>
+      <p><strong>New report</strong> offers five starting points. Each fills in the layout; you choose the source.</p>
       <ul>
         <li><strong>Story points by assignee and sprint</strong>: shown when the site has a sprint field and a story point field. Where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in.</li>
+        <li><strong>Epics with their stories and subtasks</strong>: a <a href="#tree">tree</a> of open epics with story points, estimates and time spent.</li>
         <li><strong>Time spent vs estimate by epic</strong></li>
         <li><strong>Work items by type and status</strong></li>
         <li><strong>Created vs resolved by month</strong></li>
@@ -291,6 +307,7 @@ gtag('config', 'G-HLG2699H0J');
         <li>In the gadget's settings, pick a report (yours, or one shared with everyone) and how many rows to show, from 1 to 100.</li>
         <li>Select <strong>Save</strong>. The gadget shows the report's table and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
       </ol>
+      <p>A tree report starts with only its top lines in the gadget; open a line with its arrow. The gadget leaves out the list columns to stay narrow.</p>
       <p>Add the gadget more than once to show several reports side by side.</p>
     </section>
 
@@ -306,6 +323,7 @@ gtag('config', 'G-HLG2699H0J');
           <tr><th>What</th><th>Limit</th></tr>
           <tr><td class="field">Work items per report</td><td>10,000. Above that, the report says it covers only the first 10,000 and suggests narrowing the source.</td></tr>
           <tr><td class="field">Row levels</td><td>2</td></tr>
+          <tr><td class="field">Tree levels loaded</td><td>6 below the source and 6 above it. Children count towards the 10,000 work items.</td></tr>
           <tr><td class="field">Columns shown</td><td>40. The report says how many more there are.</td></tr>
           <tr><td class="field">Values</td><td>6</td></tr>
           <tr><td class="field">List columns</td><td>12, besides key and summary</td></tr>
@@ -327,6 +345,8 @@ gtag('config', 'G-HLG2699H0J');
         <dd>It has two values in that field, for example two labels or it was carried over between two sprints. The totals still count it once.</dd>
         <dt>My story point field is missing from the values.</dt>
         <dd>Values list fields Jira types as numbers. A story point field from another app that stores text cannot be added up.</dd>
+        <dt>Why is an epic in the tree in italics?</dt>
+        <dd>It isn't in the report's source; <strong>Show parents</strong> added it so you can see where the work belongs. Its own estimate and time are left out of the totals.</dd>
         <dt>Can I put the same report on several dashboards?</dt>
         <dd>Yes. Every gadget showing it updates when the report changes.</dd>
       </dl>

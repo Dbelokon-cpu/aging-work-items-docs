@@ -1,6 +1,6 @@
 # Sumgrid: Pivot Tables & Sums for Jira
 
-> Pivot tables for Jira work items: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards.
+> Pivot tables and work-item trees for Jira: group by assignee, sprint, epic or any field, add up story points, estimates, time spent or any number field, click any figure to see its work items, and show saved reports on dashboards.
 
 Sumgrid is a Jira Cloud app by Vudia, built on Atlassian Forge. It was previously listed as Time in Status.
 Atlassian Marketplace listing: https://marketplace.atlassian.com/apps/3362333248
@@ -8,6 +8,6 @@ Support: https://vudia.atlassian.net/servicedesk/customer/portals
 
 ## Docs
 
-- [Overview and user guide](https://aging.vudia.site/): Building pivot reports from a space, filter, board or JQL; rows, columns and values; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits.
+- [Overview and user guide](https://aging.vudia.site/): Building pivot reports from a space, filter, board or JQL; rows, columns and values; the tree view of epics, stories and subtasks with rolled-up totals; drill-down to work items; Excel and CSV export; sharing; the dashboard gadget; limits.
 - [Privacy policy](https://aging.vudia.site/privacy): What Sumgrid reads from Jira, what it stores (saved reports and favourites) and what it never touches.
 - [Security policy](https://aging.vudia.site/security): How Sumgrid is built on Atlassian Forge, what it can access, and how to report a security issue.
