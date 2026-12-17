@@ -254,7 +254,7 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="charts">
       <h2>Charts<span class="h2-note">Report → View → Bars · Lines · Donut</span></h2>
-      <p>A chart of the report's first value appears above the table.</p>
+      <p>A chart appears above the table. It shows one value; when the report has several, pick which one from the list in the chart's corner, and the choice is saved with the report.</p>
       <ul>
         <li><strong>Bars</strong>: one bar per row, largest first, split by the column field when there is one. Up to 25 bars.</li>
         <li><strong>Lines</strong>: along the column field, one line per row. When the rows are months, weeks or sprints, they run along the bottom and each column value gets a line.</li>
@@ -297,7 +297,7 @@ gtag('config', 'G-HLG2699H0J');
     <section id="filters">
       <h2>Quick filters<span class="h2-note">Report → Filters</span></h2>
       <p>Add up to four fields under <strong>Filters</strong>, for example assignee, sprint or work type. A dropdown for each appears above the report, listing the values found in its work items with how many each has. Tick values to narrow the table, the chart, the tree or the timesheet at once; the toolbar then says <strong>filtered</strong>.</p>
-      <p>The fields are saved with the report. The values you tick last while the report is open, so everyone who opens a shared report starts from the full picture. Dashboard gadgets always show the whole report.</p>
+      <p>The fields are saved with the report. The values you tick last while the report is open, so everyone who opens a shared report starts from the full picture. Dashboard gadgets show the same dropdowns, and each viewer's picks there last until the dashboard reloads.</p>
     </section>
 
     <section id="highlights">
@@ -363,8 +363,8 @@ gtag('config', 'G-HLG2699H0J');
       <h2>On a dashboard</h2>
       <ol class="steps">
         <li>Open a Jira dashboard, choose <strong>Edit</strong>, then <strong>Add gadget</strong>, and search for <strong>Sumgrid</strong>.</li>
-        <li>In the gadget's settings, pick a report (yours, or one shared with everyone) and how many rows to show, from 1 to 100.</li>
-        <li>Select <strong>Save</strong>. The gadget shows the report's table and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
+        <li>In the gadget's settings, pick a report (yours, or one shared with everyone), how many rows to show, from 1 to 100, and whether to show the chart, the table or both.</li>
+        <li>Select <strong>Save</strong>. The gadget shows the report and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
       </ol>
       <p>A tree report starts with only its top lines in the gadget; open a line with its arrow. The gadget leaves out the list columns to stay narrow.</p>
       <p>Add the gadget more than once to show several reports side by side.</p>
@@ -388,6 +388,7 @@ gtag('config', 'G-HLG2699H0J');
           <tr><td class="field">Quick filter fields</td><td>4</td></tr>
           <tr><td class="field">List columns</td><td>12, besides key and summary</td></tr>
           <tr><td class="field">Gadget rows</td><td>1 to 100</td></tr>
+          <tr><td class="field">Rows shown at once</td><td>500 in a table or tree; <strong>Show more</strong> adds 2,000 at a time. Totals, charts and exports always cover every row.</td></tr>
         </table>
       </div>
     </section>
