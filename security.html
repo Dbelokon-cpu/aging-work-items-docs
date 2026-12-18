@@ -160,7 +160,7 @@ gtag('config', 'G-HLG2699H0J');
     <section id="data">
       <h2>Data we handle</h2>
       <p>Work items are read in the viewer's browser through Forge's Jira bridge, as the viewer and with their own Jira permissions, and shown straight back to them. They are not stored, and Excel and CSV exports are generated in the viewer's browser.</p>
-      <p>The app's key-value storage holds saved reports (name, sharing, source including any JQL text, layout, the owner's Atlassian account ID and timestamps) and each person's list of favourite reports, keyed by account ID. It is encrypted at rest by Atlassian along with everything else on the platform.</p>
+      <p>The app's key-value storage holds saved reports (name, sharing, source including any JQL text, layout and any quick-filter values picked to open with, the owner's Atlassian account ID and timestamps) and each person's list of favourite reports, keyed by account ID. It is encrypted at rest by Atlassian along with everything else on the platform.</p>
       <p>Only a report's owner can change or delete it, which the app's functions check on the server side; reports shared with everyone are read-only for others. A shared report holds settings, never data, so it cannot reveal a work item to someone who could not see it in Jira. The app holds no permission to write to Jira. Full detail is in the <a href="/privacy">privacy policy</a>.</p>
     </section>
 

@@ -266,7 +266,7 @@ gtag('config', 'G-HLG2699H0J');
       <p>A chart appears above the table. It shows one value; when the report has several, pick which one from the list in the chart's corner, and the choice is saved with the report.</p>
       <ul>
         <li><strong>Bars</strong>: one bar per row, largest first, split by the column field when there is one. Up to 25 bars.</li>
-        <li><strong>Lines</strong>: along the column field, one line per row. When the rows are months, weeks or sprints, they run along the bottom and each column value gets a line.</li>
+        <li><strong>Lines</strong>: along the column field, one line per row. When the rows are years, quarters, months, weeks or sprints, they run along the bottom and each column value gets a line.</li>
         <li><strong>Donut</strong>: each row's share of the total.</li>
       </ul>
       <p>Charts show up to eight series; the rest are added up as one grey "more" entry. Hover for the figures, and click a bar, point or slice to list its work items, as with the table.</p>
@@ -286,7 +286,7 @@ gtag('config', 'G-HLG2699H0J');
     <section id="show-as">
       <h2>Shares, running totals and Done %</h2>
       <p><strong>Show values as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it. Formulas keep their own figure.</p>
-      <p><strong>Running total</strong> adds each cell to the ones before it, along time: with months, weeks or sprints across the top it runs left to right; with them down the side it runs top to bottom, for example work items created up to each week, split by status. Without dates it follows the columns, or the rows when there are none. A work item in several sprints counts once. Charts and exports show the same running figures.</p>
+      <p><strong>Running total</strong> adds each cell to the ones before it, along time: with years, quarters, months, weeks or sprints across the top it runs left to right; with them down the side it runs top to bottom, for example work items created up to each week, split by status. Without dates it follows the columns, or the rows when there are none. A work item in several sprints counts once. Charts and exports show the same running figures.</p>
       <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
@@ -320,7 +320,7 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers six starting points. Each fills in the layout; you choose the source.</p>
+      <p><strong>New report</strong> offers six starting points. Each fills in the layout and you choose the source, except the epics tree, which starts from open epics.</p>
       <ul>
         <li><strong>Story points by assignee and sprint</strong>: shown when the site has a sprint field and a story point field. Where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in.</li>
         <li><strong>Timesheet: hours by person and day</strong>: this week's logged time.</li>
@@ -409,7 +409,7 @@ gtag('config', 'G-HLG2699H0J');
         <dt>Does it change anything in Jira?</dt>
         <dd>No. Sumgrid only reads. It has no permission to create, edit, transition or comment on a work item.</dd>
         <dt>What does it store?</dt>
-        <dd>The reports you save: name, sharing, source and layout, with the account that made each, and each person's favourites. No work item data. Details are in the <a href="/privacy">privacy policy</a>.</dd>
+        <dd>The reports you save: name, sharing, source and layout, any quick-filter values picked to open with, the account that made each, and each person's favourites. No work items, figures or totals. Details are in the <a href="/privacy">privacy policy</a>.</dd>
         <dt>Why does a shared report show different numbers to a colleague?</dt>
         <dd>Each person sees the work items their own Jira permissions allow. See <a href="#permissions">Who sees what</a>.</dd>
         <dt>Why does an item appear in two rows?</dt>
