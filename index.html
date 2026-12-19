@@ -143,6 +143,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#source">Where the work items come from</a>
       <a href="#layout">Rows, columns and values</a>
       <a href="#show-as">Shares, running totals and Done %</a>
+      <a href="#compare">Change since the previous period</a>
       <a href="#tree">Tree: epics, stories, subtasks</a>
       <a href="#time-in-status">Time in status</a>
       <a href="#charts">Charts</a>
@@ -295,6 +296,12 @@ gtag('config', 'G-HLG2699H0J');
       <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
+    <section id="compare">
+      <h2>Change since the previous period<span class="h2-note">Report → Values → Off · Difference · Percent</span></h2>
+      <p>When time runs across the top (days, weeks, months, quarters, years or sprints), every figure can show how it changed since the column before it: <strong>▲ +5</strong> in green when it grew, <strong>▼ −8</strong> in red when it fell, <strong>= 0</strong> when it stayed the same. <strong>Difference</strong> shows the change in the value's own unit, hours for time; <strong>Percent</strong> shows it as a share of the previous figure, and <strong>new</strong> where the previous period had nothing.</p>
+      <p>With time down the side and no columns, each row is compared with the row above it, for example new work items by quarter, quarter over quarter. The switch appears only for such layouts. It is off while values are shown as shares or a running total, and while the table is sorted by a figure, since the periods are then out of order. Formulas show no change. Exports hold the figures themselves, without the change.</p>
+    </section>
+
     <section id="tree">
       <h2>Tree: epics, stories, subtasks<span class="h2-note">Report → View → Tree</span></h2>
       <p>The <strong>Tree</strong> view lists work items under their parents: epics, then their stories and tasks, then subtasks. Every figure on a line adds up the work item itself and everything below it, so an epic's line shows the story points, estimates and time of its whole branch. Done % works the same way.</p>
@@ -325,14 +332,11 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers six starting points. Each fills in the layout and you choose the source, except the epics tree, which starts from open epics.</p>
+      <p><strong>New report</strong> offers eleven starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
       <ul>
-        <li><strong>Story points by assignee and sprint</strong>: shown when the site has a sprint field and a story point field. Where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in.</li>
-        <li><strong>Timesheet: hours by person and day</strong>: this week's logged time.</li>
-        <li><strong>Epics with their stories and subtasks</strong>: a <a href="#tree">tree</a> of open epics with story points, estimates and time spent.</li>
-        <li><strong>Time spent vs estimate by epic</strong></li>
-        <li><strong>Work items by type and status</strong></li>
-        <li><strong>Created vs resolved by month</strong></li>
+        <li><strong>Planning.</strong> Story points by assignee and sprint (shown when the site has a sprint field and a story point field; where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in) · Work items by type and status · Open work by priority and assignee · Epics with their stories and subtasks, a <a href="#tree">tree</a> of open epics.</li>
+        <li><strong>Trends.</strong> Created vs resolved by month · Resolved by person, month to month · New work items by quarter. These show the <a href="#compare">change since the previous period</a>.</li>
+        <li><strong>Time.</strong> Timesheet: hours by person and day · Time spent vs estimate by epic · Lead time by work type · Age of open work by assignee.</li>
       </ul>
     </section>
 
