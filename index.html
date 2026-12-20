@@ -149,6 +149,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#time-in-status">Time in status</a>
       <a href="#charts">Charts</a>
       <a href="#timesheet">Timesheet</a>
+      <a href="#history">History</a>
       <a href="#filters">Quick filters</a>
       <a href="#highlights">Highlights and warnings</a>
       <a href="#templates">Templates</a>
@@ -299,6 +300,13 @@ gtag('config', 'G-HLG2699H0J');
       <p><strong>Step-by-step guide:</strong> <a href="https://vudia.site/blog/jira-timesheet-hours-by-person/">A timesheet inside Jira: hours by person and day, without a separate tool</a> on the Vudia blog.</p>
     </section>
 
+    <section id="history">
+      <h2>History<span class="h2-note">Report → View → History</span></h2>
+      <p>Shows the work as it stood on past dates: how many work items were to do, in progress and done at the end of each day, week or month. Pick the dates (this or last month, quarter or year, the last 30 or 90 days, the last 12 months, or your own); the step follows the length, days up to a month, weeks up to half a year, then months. Each work item's status on a date is worked out from its status history, so the lines show what Jira showed then.</p>
+      <p>By default the dates run down the side and the status category at the time across the top, with a line chart. <strong>Status then</strong> splits by the exact status instead, and any other field, such as assignee or work type, can be added as a column or a second row level; those fields are read as they are now. Sums such as story points also use today's values. <a href="#compare">Change since the previous period</a> shows how each figure moved since the date above, and clicking a figure lists the work items behind it on that date.</p>
+      <p>The source is narrowed to work created by the last date and not already resolved before the first, so long-finished work does not weigh on the report. History reads every work item's status changes, which takes longer than a plain table on large sources. At most 60 dates are shown.</p>
+    </section>
+
     <section id="show-as">
       <h2>Shares, running totals and Done %</h2>
       <p><strong>Show values as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it. Formulas keep their own figure.</p>
@@ -343,10 +351,10 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers eleven starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
+      <p><strong>New report</strong> offers twelve starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
       <ul>
         <li><strong>Planning.</strong> Story points by assignee and sprint (shown when the site has a sprint field and a story point field; where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in) · Work items by type and status · Open work by priority and assignee · Epics with their stories and subtasks, a <a href="#tree">tree</a> of open epics.</li>
-        <li><strong>Trends.</strong> Created vs resolved by month · Resolved by person, month to month · New work items by quarter. These show the <a href="#compare">change since the previous period</a>.</li>
+        <li><strong>Trends.</strong> Created vs resolved by month · Resolved by person, month to month · Work by status, week by week (a <a href="#history">history</a> of the last 90 days) · New work items by quarter. These show the <a href="#compare">change since the previous period</a>.</li>
         <li><strong>Time.</strong> Timesheet: hours by person and day · Time spent vs estimate by epic · Lead time by work type · Age of open work by assignee.</li>
       </ul>
     </section>
