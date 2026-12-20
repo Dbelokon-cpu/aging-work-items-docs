@@ -254,6 +254,16 @@ gtag('config', 'G-HLG2699H0J');
         <li><strong>Over estimate</strong>: time spent beyond the original estimate, in hours, for work items that have an estimate.</li>
       </ul>
       <p>Each value can be a <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong>; pick it from the small menu on the value. Averages, minimums and maximums skip work items where the field is empty.</p>
+      <h3 id="indicators">Progress indicators</h3>
+      <p>Under <strong>Progress</strong> in <strong>Add a value</strong>, each indicator is one percentage for every cell, every total and, in a tree, every line with everything below it:</p>
+      <ul>
+        <li><strong>Done % (work items):</strong> done work items as a share of all;</li>
+        <li><strong>Done % by estimate:</strong> the original estimate of done work as a share of the whole estimate;</li>
+        <li><strong>Done % by</strong> a story point field: the same, weighted by points. It appears for fields named Story Points or Story point estimate;</li>
+        <li><strong>Work ratio %:</strong> time spent as a share of time spent plus remaining, so it follows re-estimates;</li>
+        <li><strong>Time budget %:</strong> time spent plus remaining against the original estimate. Above 100% the work is heading over its estimate.</li>
+      </ul>
+      <p>Work items without the needed fields are left out; a cell where none has them stays empty. A work item counts once even when a grouping lists it twice. Indicators take <a href="#highlights">colour rules</a> in percent, for example red above 100 for the time budget. They are not offered for timesheets or the History view. The <strong>Epic progress</strong> template puts the main ones on a tree of open epics.</p>
       <h3>Formulas</h3>
       <p><strong>Add a formula</strong> works out a value from two fields, A and B, for every cell:</p>
       <ul>
@@ -363,9 +373,9 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers thirteen starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
+      <p><strong>New report</strong> offers fourteen starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
       <ul>
-        <li><strong>Planning.</strong> Story points by assignee and sprint (shown when the site has a sprint field and a story point field; where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in) · Work items by type and status · Open work by priority and assignee · Epics with their stories and subtasks, a <a href="#tree">tree</a> of open epics.</li>
+        <li><strong>Planning.</strong> Story points by assignee and sprint (shown when the site has a sprint field and a story point field; where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in) · Work items by type and status · Open work by priority and assignee · Epics with their stories and subtasks, a <a href="#tree">tree</a> of open epics · Epic progress (done by estimate or points, work ratio and time budget for each open epic).</li>
         <li><strong>Trends.</strong> Created vs resolved by month · Resolved by person, month to month · Work by status, week by week (a <a href="#history">history</a> of the last 90 days) · New work items by quarter. These show the <a href="#compare">change since the previous period</a>.</li>
         <li><strong>Time.</strong> Timesheet: hours by person and day · Hours by epic, subtasks included · Time spent vs estimate by epic · Lead time by work type · Age of open work by assignee.</li>
       </ul>
