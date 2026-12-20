@@ -213,7 +213,7 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="open">
       <h2>Open Sumgrid</h2>
-      <p>After installation, open <strong>Apps → Sumgrid</strong> in Jira's top navigation. The left column lists reports: <strong>Favourites</strong>, <strong>My reports</strong> and <strong>Shared with everyone</strong>. <strong>New report</strong> opens a blank report or one of the <a href="#templates">templates</a>.</p>
+      <p>After installation, open <strong>Apps → Sumgrid</strong> in Jira's top navigation. The left column lists reports: <strong>Favourites</strong>, <strong>My reports</strong> and <strong>Shared with me</strong>. <strong>New report</strong> opens a blank report or one of the <a href="#templates">templates</a>.</p>
       <p>Each space also has a <strong>Sumgrid</strong> tab in its navigation, among the space's apps. It lists the reports whose source is that space, and a new report or template started there reads from that space straight away; a template's own JQL, such as open work only, narrows it down. Reports on saved filters, boards or JQL stay under Apps → Sumgrid.</p>
     </section>
 
@@ -421,8 +421,9 @@ gtag('config', 'G-HLG2699H0J');
       <h2>Save and share</h2>
       <ul>
         <li><strong>Save report</strong> keeps the source, the layout and the list's columns under the report's name. The data itself is read again from Jira every time the report opens.</li>
-        <li>Under the name, choose <strong>Only me</strong> or <strong>Everyone on this site can see</strong>.</li>
-        <li>Only the person who made a report can change or delete it. Anyone else can try changes on screen and keep them with <strong>Save as my copy</strong>.</li>
+        <li>Under the name, choose who sees the report: <strong>Only me</strong>; <strong>People in a space</strong>, everyone who can browse the space you pick (the report's own space to start with); or <strong>Everyone</strong> on the site. Whether someone can browse the space is asked of Jira each time, as that person.</li>
+        <li>Tick <strong>They can change it too</strong> to let those people edit and save the report. Only the owner deletes it or changes who sees and edits it.</li>
+        <li>Anyone who cannot edit a report can try changes on screen and keep them with <strong>Save as my copy</strong>.</li>
         <li>The star adds a report to your <strong>Favourites</strong>.</li>
         <li>Each report has its own address, so you can bookmark it or send the link.</li>
       </ul>
@@ -432,7 +433,7 @@ gtag('config', 'G-HLG2699H0J');
       <h2>On a dashboard</h2>
       <ol class="steps">
         <li>Open a Jira dashboard, choose <strong>Edit</strong>, then <strong>Add gadget</strong>, and search for <strong>Sumgrid</strong>.</li>
-        <li>In the gadget's settings, pick a report (yours, or one shared with everyone), which tab, when the report has several, how many rows to show, from 1 to 100, and whether to show the chart, the table or both.</li>
+        <li>In the gadget's settings, pick a report (yours, or one shared with you), which tab, when the report has several, how many rows to show, from 1 to 100, and whether to show the chart, the table or both.</li>
         <li>Select <strong>Save</strong>. The gadget shows the report and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
       </ol>
       <p>A tree report starts with only its top lines in the gadget; open a line with its arrow. The gadget leaves out the list columns to stay narrow.</p>
