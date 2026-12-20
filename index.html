@@ -151,7 +151,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#timesheet">Timesheet</a>
       <a href="#history">History</a>
       <a href="#filters">Quick filters</a>
-      <a href="#highlights">Highlights and warnings</a>
+      <a href="#highlights">Colour rules and checks</a>
       <a href="#templates">Templates</a>
       <span class="toc-group-label">Read it</span>
       <a href="#table">The table</a>
@@ -344,11 +344,21 @@ gtag('config', 'G-HLG2699H0J');
     </section>
 
     <section id="highlights">
-      <h2>Highlights and warnings</h2>
+      <h2>Colour rules and checks</h2>
       <h3>Colour rules</h3>
       <p>The flag on a value holds up to four colour rules, each a condition and a colour: <em>above 40</em> in red, <em>between 20 and 40</em> in amber, <em>below 10</em> in green, or <em>equal to</em> a number in blue. The first rule a figure meets sets its colour in the table, the tree and the dashboard gadget; <em>between</em> includes both ends. Numbers are as shown: hours for time tracking, days for time in status. Reports saved with the earlier single threshold keep it as one red rule. Exports hold the figures without colours.</p>
-      <h3>Warnings</h3>
-      <p>With <strong>Warnings</strong> on, the toolbar points out work items with more time spent than their original estimate, and open work items past their due date. Click a warning to list those work items. Turn it off in the report's layout.</p>
+      <h3 id="checks">Ready-made checks</h3>
+      <p><strong>Checks</strong> in the report's layout points out work items that need a look. A chip above the table counts them, such as <em>12 need a look</em>; open it to list all of them or those failing one check. In every list a warning sign follows the work item's key, and its tooltip names the checks it fails.</p>
+      <p>Tick the checks the report runs:</p>
+      <ul>
+        <li><strong>Time tracking:</strong> more time spent than estimated; in progress with no estimate; open with no time remaining; time logged with no estimate; done with no time logged.</li>
+        <li><strong>Status:</strong> done, with open subtasks; open, with every subtask done; open and carried over from a closed sprint; in progress, not updated for 14 days.</li>
+        <li><strong>Dates:</strong> open and past its due date; open with no due date.</li>
+        <li><strong>People:</strong> in progress with no assignee.</li>
+        <li><strong>Service management:</strong> SLA breached in the current or last cycle, on sites with Jira Service Management.</li>
+      </ul>
+      <p>New reports run the checks that rarely flag healthy work: over estimate, the two subtask checks, carried over, not updated, overdue and SLA breached. The others suit teams that track time or set due dates on everything; tick them when they fit.</p>
+      <p><strong>Failed check</strong> is also a field for rows, columns, quick filters and list columns. Put it on the rows to count the work items failing each check, with the rest under <em>Passes every check</em>; a work item failing two checks counts under both, and once in the total. Clicking such a figure lists the work items by key. Checks read the work as it is now, so the History view does not offer them.</p>
     </section>
 
     <section id="templates">
