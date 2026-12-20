@@ -152,6 +152,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#history">History</a>
       <a href="#filters">Quick filters</a>
       <a href="#highlights">Colour rules and checks</a>
+      <a href="#tabs">Tabs</a>
       <a href="#templates">Templates</a>
       <span class="toc-group-label">Read it</span>
       <a href="#table">The table</a>
@@ -371,6 +372,12 @@ gtag('config', 'G-HLG2699H0J');
       <p><strong>Failed check</strong> is also a field for rows, columns, quick filters and list columns. Put it on the rows to count the work items failing each check, with the rest under <em>Passes every check</em>; a work item failing two checks counts under both, and once in the total. Clicking such a figure lists the work items by key. Checks read the work as it is now, so the History view does not offer them.</p>
     </section>
 
+    <section id="tabs">
+      <h2>Tabs<span class="h2-note">Report → Add a tab</span></h2>
+      <p>One report can hold up to eight tabs, each its own view of the same work items: a pivot by assignee, a tree of epics, a timesheet and a history, say. <strong>Add a tab</strong> under the report's name starts a new pivot; the source is shared by every tab, so changing it in one changes it in all. Everything else (view, rows, columns, values, chart, filters, checks) belongs to the tab.</p>
+      <p>Double-click a tab to rename it. The arrow on the open tab duplicates it, moves it left or right, or deletes it. <strong>Save</strong> keeps all tabs together. Exports and snapshots take the open tab and add its name to the file's title. A <a href="#gadget">dashboard gadget</a> shows one tab of your choice.</p>
+    </section>
+
     <section id="templates">
       <h2>Templates</h2>
       <p><strong>New report</strong> offers fourteen starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
@@ -425,7 +432,7 @@ gtag('config', 'G-HLG2699H0J');
       <h2>On a dashboard</h2>
       <ol class="steps">
         <li>Open a Jira dashboard, choose <strong>Edit</strong>, then <strong>Add gadget</strong>, and search for <strong>Sumgrid</strong>.</li>
-        <li>In the gadget's settings, pick a report (yours, or one shared with everyone), how many rows to show, from 1 to 100, and whether to show the chart, the table or both.</li>
+        <li>In the gadget's settings, pick a report (yours, or one shared with everyone), which tab, when the report has several, how many rows to show, from 1 to 100, and whether to show the chart, the table or both.</li>
         <li>Select <strong>Save</strong>. The gadget shows the report and reads fresh data every time the dashboard loads. <strong>Open report</strong> takes you to the full report.</li>
       </ol>
       <p>A tree report starts with only its top lines in the gadget; open a line with its arrow. The gadget leaves out the list columns to stay narrow.</p>
