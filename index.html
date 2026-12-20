@@ -239,6 +239,7 @@ gtag('config', 'G-HLG2699H0J');
       <h2>Rows, columns and values</h2>
       <h3>Rows</h3>
       <p>The field each row of the table stands for: assignee, reporter, status, status category, work type, priority, space, parent (epic), fix version, component, label, resolution, created or resolved by year, quarter, month or week, due date by quarter or month, and any custom field that holds a user, a select list, a version, a date, a sprint or a number. A number field groups by its values, for example how many work items have 1, 2, 3, 5 or 8 story points. <strong>Work item</strong> gives each work item its own row. Add a <strong>second level</strong> to nest one field inside another, for example parent → assignee.</p>
+      <p><strong>Epic (any level below)</strong> groups every work item under its epic, however deep it sits: a subtask counts under its story's epic, which <strong>Parent</strong> alone cannot do. <strong>Top level</strong> groups under the highest ancestor, such as an initiative from Plans, or one reached through a link type (see <a href="#tree">Hierarchy</a>). The epics and ancestors are read only to name the groups; their own numbers are not counted. Clicking a figure lists its work items by key.</p>
       <p>Long lists can be cut short: <strong>Top 5, 10, 20 or 50, rest as Other</strong> keeps the first rows in the order shown and adds up the rest in one <strong>Other</strong> row, so the totals still cover everything. Sort by a column and the top rows follow it. Click a figure in Other to list its work items.</p>
       <h3>Columns</h3>
       <p>Optional. A field spread across the top, for example sprint or status category. Leave it empty for a plain list of totals.</p>
@@ -330,6 +331,7 @@ gtag('config', 'G-HLG2699H0J');
         <li><strong>Columns</strong> picks the fields shown for each work item, as in the <a href="#drill-down">work item list</a>. Click a figure to list the work items it adds up.</li>
         <li>Excel and CSV export every line, indented by level, with a level number and the totals.</li>
       </ul>
+      <p><strong>Hierarchy</strong> sets how far up the tree goes. By default it follows the parent field: subtasks, stories, epics, and the levels above epics that Plans adds, such as initiatives. To go higher through links, pick a link type phrase such as <em>is child of</em> or <em>implements</em>: a work item without a parent then goes under the work item it links to that way, and <strong>Add the work items below</strong> also follows those links downwards. The same setting applies to the Epic and Top level groups in a pivot table.</p>
       <p>Rows, columns and shares apply to the pivot view only; switching views keeps them for when you switch back.</p>
       <p><strong>Step-by-step guide:</strong> <a href="https://vudia.site/blog/story-points-by-epic/">Total story points by epic in Jira, without exporting to Excel</a> and <a href="https://vudia.site/blog/time-vs-estimate-by-epic/">Where did the plan break? Time spent vs estimate by epic in Jira</a> on the Vudia blog.</p>
     </section>
@@ -351,11 +353,11 @@ gtag('config', 'G-HLG2699H0J');
 
     <section id="templates">
       <h2>Templates</h2>
-      <p><strong>New report</strong> offers twelve starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
+      <p><strong>New report</strong> offers thirteen starting points in three groups. Each fills in the layout. Most leave the source for you to choose; the ones that need open or recently resolved work start from a JQL query you can narrow to a space.</p>
       <ul>
         <li><strong>Planning.</strong> Story points by assignee and sprint (shown when the site has a sprint field and a story point field; where a site has both "Story Points" and "Story point estimate", it uses the one more work items have filled in) · Work items by type and status · Open work by priority and assignee · Epics with their stories and subtasks, a <a href="#tree">tree</a> of open epics.</li>
         <li><strong>Trends.</strong> Created vs resolved by month · Resolved by person, month to month · Work by status, week by week (a <a href="#history">history</a> of the last 90 days) · New work items by quarter. These show the <a href="#compare">change since the previous period</a>.</li>
-        <li><strong>Time.</strong> Timesheet: hours by person and day · Time spent vs estimate by epic · Lead time by work type · Age of open work by assignee.</li>
+        <li><strong>Time.</strong> Timesheet: hours by person and day · Hours by epic, subtasks included · Time spent vs estimate by epic · Lead time by work type · Age of open work by assignee.</li>
       </ul>
     </section>
 
