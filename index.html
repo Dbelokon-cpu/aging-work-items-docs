@@ -141,6 +141,7 @@ gtag('config', 'G-HLG2699H0J');
       <a href="#open">Open Sumgrid</a>
       <span class="toc-group-label">Build a report</span>
       <a href="#source">Where the work items come from</a>
+      <a href="#period">Period</a>
       <a href="#layout">Rows, columns and values</a>
       <a href="#show-as">Shares, running totals and Done %</a>
       <a href="#compare">Change since the previous period</a>
@@ -226,6 +227,11 @@ gtag('config', 'G-HLG2699H0J');
         </table>
       </div>
       <p>With a space, a filter or a board you can add more JQL in <strong>Narrow down with JQL</strong>, for example <code class="field">statusCategory != Done</code>. Any <code class="field">ORDER BY</code> is ignored: the table sorts itself.</p>
+    </section>
+
+    <section id="period">
+      <h2>Period<span class="h2-note">Report → Period</span></h2>
+      <p>Narrows any source to work items whose <strong>Created</strong>, <strong>Resolved</strong>, <strong>Updated</strong> or <strong>Due</strong> date falls in a range: this or last week, month, quarter or year, the last 30 or 90 days, the last 12 months, or your own dates. The range moves with the calendar, so a report on "last month" always shows the month before the one you open it in. Both end days are included. It is added to the source's JQL, so it works with spaces, saved filters, boards and JQL alike, and the work items behind a figure open in Jira search with the same range. Timesheets keep their own period of logged days.</p>
     </section>
 
     <section id="layout">
