@@ -215,12 +215,13 @@ gtag('config', 'G-HLG2699H0J');
     <section id="open">
       <h2>Open Sumgrid</h2>
       <p>After installation, open <strong>Apps → Sumgrid</strong> in Jira's top navigation. The left column lists reports: <strong>Favourites</strong>, <strong>My reports</strong> and <strong>Shared with me</strong>. <strong>New report</strong> opens a blank report or one of the <a href="#templates">templates</a>.</p>
-      <p>A saved report opens on its results, with its layout in one line above them: source, view, rows, columns and values. <strong>Edit layout</strong> opens the full settings described below, and the cross at their top right folds them away again. New reports, and reports with no source yet, open with the settings showing.</p>
+      <p>A new report first asks where its work items come from: a space, a saved filter, a board or JQL. Then the report shows its results straight away.</p>
+      <p>Above the results sits one line of buttons: <strong>Source</strong>, <strong>View</strong>, <strong>Period</strong>, <strong>Rows</strong>, <strong>Columns</strong> and <strong>Values</strong>. Each shows its current setting and opens its options right under it. Everything else, such as percentages, the change against the previous period, Done %, checks, quick filters and the hierarchy, is in <strong>Settings</strong> on the right, which opens a panel beside the report.</p>
       <p>Each space also has a <strong>Sumgrid</strong> tab in its navigation, among the space's apps. It lists the reports whose source is that space, and a new report or template started there reads from that space straight away; a template's own JQL, such as open work only, narrows it down. Reports on saved filters, boards or JQL stay under Apps → Sumgrid.</p>
     </section>
 
     <section id="source">
-      <h2>Where the work items come from<span class="h2-note">Report → Space · Saved filter · Board · JQL</span></h2>
+      <h2>Where the work items come from<span class="h2-note">Report → Source</span></h2>
       <div class="settings-wrap">
         <table class="settings">
           <tr><th>Source</th><th>What it reads</th></tr>
@@ -322,14 +323,14 @@ gtag('config', 'G-HLG2699H0J');
     </section>
 
     <section id="show-as">
-      <h2>Shares, running totals and Done %<span class="h2-note">Report → Show as</span></h2>
+      <h2>Shares, running totals and Done %<span class="h2-note">Report → Settings → Show as</span></h2>
       <p><strong>Show as</strong> switches every cell between the value itself and its share of the <strong>total</strong>, the <strong>row</strong> or the <strong>column</strong>. The value stays on screen with the share under it. Formulas keep their own figure.</p>
       <p><strong>Running total</strong> adds each cell to the ones before it, along time: with years, quarters, months, weeks or sprints across the top it runs left to right; with them down the side it runs top to bottom, for example work items created up to each week, split by status. Without dates it follows the columns, or the rows when there are none. A work item in several sprints counts once. Charts and exports show the same running figures.</p>
       <p><strong>Done %</strong> adds a progress bar to every row: the part of the row whose status is in the Done category. It is weighted by the first value that is a sum, so with story points it is the share of points done. In a row where nothing has that value, for example no estimates at all, it counts work items instead.</p>
     </section>
 
     <section id="compare">
-      <h2>Change since the previous period<span class="h2-note">Report → Show as → Change vs previous</span></h2>
+      <h2>Change since the previous period<span class="h2-note">Report → Settings → Show as</span></h2>
       <p>When time runs across the top (days, weeks, months, quarters, years or sprints), every figure can show how it changed since the column before it: <strong>▲ +5</strong> in green when it grew, <strong>▼ −8</strong> in red when it fell, <strong>= 0</strong> when it stayed the same. <strong>Difference</strong> shows the change in the value's own unit, hours for time; <strong>Percent</strong> shows it as a share of the previous figure, and <strong>new</strong> where the previous period had nothing.</p>
       <p>With time down the side and no columns, each row is compared with the row above it, for example new work items by quarter, quarter over quarter. The switch appears only for such layouts. It is off while values are shown as shares or a running total, and while the table is sorted by a figure, since the periods are then out of order. Formulas show no change. Exports hold the figures themselves, without the change.</p>
     </section>
@@ -351,7 +352,7 @@ gtag('config', 'G-HLG2699H0J');
 
 
     <section id="filters">
-      <h2>Quick filters<span class="h2-note">Report → Filters</span></h2>
+      <h2>Quick filters<span class="h2-note">Report → Settings → Quick filters</span></h2>
       <p>Add up to four fields under <strong>Filters</strong>, for example assignee, sprint or work type. A dropdown for each appears above the report, listing the values found in its work items with how many each has. Tick values to narrow the table, the chart, the tree or the timesheet at once; the toolbar then says <strong>filtered</strong>.</p>
       <p>The fields are saved with the report. The values you tick last while the report is open. To have the report always open with some values ticked, tick them and choose <strong>Open the report with these picks</strong>, then save the report; everyone who opens it, and its dashboard gadgets, start from those picks and can change them for themselves. Dashboard gadgets show the same dropdowns, and each viewer's picks there last until the dashboard reloads.</p>
     </section>
